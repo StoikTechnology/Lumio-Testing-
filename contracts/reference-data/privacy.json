@@ -1,0 +1,37 @@
+{
+  "sections": [
+    {
+      "title": "Credit Guide and quote",
+      "body": "Lumio Finance is a credit broker. We show you lender matches based on the information you give us. At this stage, we do a credit check that doesn't affect your credit score.",
+      "showLicensee": true
+    },
+    {
+      "title": "Privacy Policy and how we use your data",
+      "body": "We store your data securely in Australia. We only use it to match you with lenders, and we never sell it to third parties. Under the Privacy Act 1988, you can ask us to delete it at any time."
+    },
+    {
+      "title": "Responsible lending",
+      "body": "Under responsible lending laws, we must assess whether this loan is not unsuitable for you. Giving false information may affect your application and your credit file."
+    }
+  ],
+  "declarations": [
+    "I confirm that all the information I have provided is true and correct to the best of my knowledge.",
+    "I authorise Lumio Finance to make a credit enquiry that doesn't affect my credit score, and to share my application details with shortlisted lenders.",
+    "I have read and agree to the Privacy Policy, Credit Guide and responsible lending information above."
+  ],
+  "documents": [
+    {
+      "id": "creditGuide",
+      "title": "Credit Guide",
+      "version": "2026-10",
+      "versionLabel": "October 2026"
+    },
+    {
+      "id": "privacyPolicy",
+      "title": "Privacy Policy",
+      "version": "2026-10",
+      "versionLabel": "October 2026"
+    }
+  ],
+  "documentsDeclaration": 2
+}

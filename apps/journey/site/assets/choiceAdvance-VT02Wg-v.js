@@ -1,0 +1,1 @@
+import{pt as e}from"./shield-check-BdBqE7n9.js";var t=`Double click to choose and continue`,n=`Press Enter to choose and continue.`;function r(t=!0){let n=e();return!n||!t?null:e=>{e?.closest(`[role="dialog"]`)||n.advance(e)}}export{n,r,t};

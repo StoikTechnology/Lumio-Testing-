@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lumio">
+  <defs>
+    <linearGradient id="lumio-icon-ring" x1="0.85" y1="0.08" x2="0.15" y2="0.95">
+      <stop offset="0" stop-color="#E9D5FF"/>
+      <stop offset="0.22" stop-color="#A855F7"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="0.85" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="lumio-icon-fold" x1="0.1" y1="0.2" x2="0.7" y2="0.9">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="0.5" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <radialGradient id="lumio-icon-shine" cx="0.74" cy="0.26" r="0.42">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#F5D0FE" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lumio-icon-pink" cx="0.3" cy="0.82" r="0.35">
+      <stop offset="0" stop-color="#EC4899" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lumio-icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1B4B"/><stop offset="0.5" stop-color="#0A0F2C"/><stop offset="1" stop-color="#05081C"/>
+    </linearGradient>
+    <radialGradient id="lumio-icon-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#7C3AED" stop-opacity="0.35"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#lumio-icon-bg)"/>
+  <circle cx="64" cy="64" r="52" fill="url(#lumio-icon-glow)"/>
+  
+    <g><clipPath id="lumio-icon-clip"><path d="M26.00,64.00a38.00,38.00 0 1,0 76.00,0a38.00,38.00 0 1,0 -76.00,0ZM43.10,65.52a19.76,19.76 0 1,0 39.52,0a19.76,19.76 0 1,0 -39.52,0Z" clip-rule="evenodd"/></clipPath>
+      <path d="M26.00,64.00a38.00,38.00 0 1,0 76.00,0a38.00,38.00 0 1,0 -76.00,0ZM43.10,65.52a19.76,19.76 0 1,0 39.52,0a19.76,19.76 0 1,0 -39.52,0Z" fill-rule="evenodd" fill="url(#lumio-icon-ring)"/>
+      <path d="M29.04,61.72a27.36,27.36 0 1,0 54.72,0a27.36,27.36 0 1,0 -54.72,0ZM43.10,65.52a19.76,19.76 0 1,0 39.52,0a19.76,19.76 0 1,0 -39.52,0Z" fill-rule="evenodd" fill="url(#lumio-icon-fold)" opacity="0.8"/>
+      <path d="M29.04,61.72a27.36,27.36 0 1,0 54.72,0a27.36,27.36 0 1,0 -54.72,0Z" fill="none" stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="0.95" clip-path="url(#lumio-icon-clip)"/>
+      <path d="M26.00,64.00a38.00,38.00 0 1,0 76.00,0a38.00,38.00 0 1,0 -76.00,0ZM43.10,65.52a19.76,19.76 0 1,0 39.52,0a19.76,19.76 0 1,0 -39.52,0Z" fill-rule="evenodd" fill="url(#lumio-icon-pink)"/>
+      <path d="M26.00,64.00a38.00,38.00 0 1,0 76.00,0a38.00,38.00 0 1,0 -76.00,0ZM43.10,65.52a19.76,19.76 0 1,0 39.52,0a19.76,19.76 0 1,0 -39.52,0Z" fill-rule="evenodd" fill="url(#lumio-icon-shine)"/>
+    </g>
+</svg>

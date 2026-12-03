@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lumio">
+  <defs>
+    <linearGradient id="lumio-mark-ring" x1="0.85" y1="0.08" x2="0.15" y2="0.95">
+      <stop offset="0" stop-color="#E9D5FF"/>
+      <stop offset="0.22" stop-color="#A855F7"/>
+      <stop offset="0.55" stop-color="#7C3AED"/>
+      <stop offset="0.85" stop-color="#2563FF"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="lumio-mark-fold" x1="0.1" y1="0.2" x2="0.7" y2="0.9">
+      <stop offset="0" stop-color="#2563FF"/>
+      <stop offset="0.5" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <radialGradient id="lumio-mark-shine" cx="0.74" cy="0.26" r="0.42">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#F5D0FE" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lumio-mark-pink" cx="0.3" cy="0.82" r="0.35">
+      <stop offset="0" stop-color="#EC4899" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient></defs>
+  
+    <g><clipPath id="lumio-mark-clip"><path d="M4.00,64.00a60.00,60.00 0 1,0 120.00,0a60.00,60.00 0 1,0 -120.00,0ZM31.00,66.40a31.20,31.20 0 1,0 62.40,0a31.20,31.20 0 1,0 -62.40,0Z" clip-rule="evenodd"/></clipPath>
+      <path d="M4.00,64.00a60.00,60.00 0 1,0 120.00,0a60.00,60.00 0 1,0 -120.00,0ZM31.00,66.40a31.20,31.20 0 1,0 62.40,0a31.20,31.20 0 1,0 -62.40,0Z" fill-rule="evenodd" fill="url(#lumio-mark-ring)"/>
+      <path d="M8.80,60.40a43.20,43.20 0 1,0 86.40,0a43.20,43.20 0 1,0 -86.40,0ZM31.00,66.40a31.20,31.20 0 1,0 62.40,0a31.20,31.20 0 1,0 -62.40,0Z" fill-rule="evenodd" fill="url(#lumio-mark-fold)" opacity="0.8"/>
+      <path d="M8.80,60.40a43.20,43.20 0 1,0 86.40,0a43.20,43.20 0 1,0 -86.40,0Z" fill="none" stroke="#C4B5FD" stroke-opacity="0.55" stroke-width="1.50" clip-path="url(#lumio-mark-clip)"/>
+      <path d="M4.00,64.00a60.00,60.00 0 1,0 120.00,0a60.00,60.00 0 1,0 -120.00,0ZM31.00,66.40a31.20,31.20 0 1,0 62.40,0a31.20,31.20 0 1,0 -62.40,0Z" fill-rule="evenodd" fill="url(#lumio-mark-pink)"/>
+      <path d="M4.00,64.00a60.00,60.00 0 1,0 120.00,0a60.00,60.00 0 1,0 -120.00,0ZM31.00,66.40a31.20,31.20 0 1,0 62.40,0a31.20,31.20 0 1,0 -62.40,0Z" fill-rule="evenodd" fill="url(#lumio-mark-shine)"/>
+    </g>
+</svg>

@@ -1,0 +1,222 @@
+{
+  "screens": [
+    {
+      "id": "loanuse",
+      "label": "Personal or business",
+      "group": "Get started",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "label": "Eligibility check",
+      "group": "Get started",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Product selection",
+      "group": "Get started",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "loandetails",
+      "label": "Loan details",
+      "group": "Get started",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "business",
+      "label": "Business details",
+      "group": "Business",
+      "flows": [
+        "business"
+      ]
+    },
+    {
+      "id": "directors",
+      "label": "Directors and guarantors",
+      "group": "Business",
+      "flows": [
+        "business"
+      ]
+    },
+    {
+      "id": "financials",
+      "label": "Business financials",
+      "group": "Business",
+      "flows": [
+        "business"
+      ]
+    },
+    {
+      "id": "businessal",
+      "label": "Business assets and debts",
+      "group": "Business",
+      "flows": [
+        "business"
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Your profile",
+      "group": "Profile",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "income",
+      "label": "Income",
+      "group": "Profile",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "assets",
+      "label": "Assets",
+      "group": "Profile",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "liabilities",
+      "label": "Liabilities",
+      "group": "Profile",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "expenses",
+      "label": "Living expenses",
+      "group": "Profile",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy and consent",
+      "group": "Application",
+      "flows": [
+        "consumer",
+        "business",
+        "director"
+      ]
+    },
+    {
+      "id": "digitalsecurity",
+      "label": "Digital currency security",
+      "group": "Application",
+      "flows": [
+        "consumer",
+        "business"
+      ],
+      "when": "digitalSecurity"
+    },
+    {
+      "id": "summary",
+      "label": "Final summary",
+      "group": "Application",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "lenders",
+      "label": "Your matches",
+      "group": "Matching",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "signup",
+      "label": "Create account",
+      "group": "Account setup",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "documentsupload",
+      "label": "Upload documents",
+      "group": "Verification",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "connectbanks",
+      "label": "Connect your bank",
+      "group": "Verification",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "verificationstatus",
+      "label": "Verification status",
+      "group": "Verification",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "group": "Portal",
+      "flows": [
+        "consumer",
+        "business"
+      ]
+    }
+  ],
+  "trustSidebar": [
+    {
+      "icon": "ShieldCheck",
+      "text": "Matching doesn't affect your credit score"
+    },
+    {
+      "icon": "Lock",
+      "text": "Protected by bank standard encryption"
+    },
+    {
+      "icon": "Smartphone",
+      "text": "All online, with no pressure calls"
+    }
+  ],
+  "conditions": {
+    "digitalSecurity": "Only when Loan details has securityType 'digital'. Navigation, the sidebar and progress skip the screen otherwise."
+  }
+}

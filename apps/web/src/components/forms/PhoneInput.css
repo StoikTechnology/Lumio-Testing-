@@ -1,0 +1,110 @@
+/* PhoneInput and MoneyInput share the input box look (same as .inp) */
+.phone-input,
+.money-input {
+  display: flex;
+  align-items: center;
+  gap: var(--sp8);
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--sp14);
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r8);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.phone-input:focus-within,
+.money-input:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.phone-input--err,
+.money-input--err,
+.phone-input.field-invalid,
+.money-input.field-invalid {
+  border-color: var(--red);
+  box-shadow: var(--error-halo);
+}
+
+.phone-input-ico { flex: none; color: var(--text2); }
+
+.money-input-prefix {
+  flex: none;
+  color: var(--text1);
+  font-weight: 600;
+}
+
+.phone-input-el,
+.money-input-el {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text0);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-input-el::placeholder,
+.money-input-el::placeholder { color: var(--text-placeholder); }
+
+/* The box shows the focus ring, not the bare input */
+.phone-input:has(.phone-input-el:focus-visible),
+.money-input:has(.money-input-el:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.phone-input-el:focus-visible,
+.money-input-el:focus-visible { outline: none; }
+
+.phone-input-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--sp6);
+  color: var(--red-text);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.money-sign {
+  display: inline-flex;
+  margin-top: var(--sp8);
+  padding: 2px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r-pill);
+  background: var(--surface-inner);
+}
+
+.money-sign button {
+  min-height: 32px;
+  padding: 0 var(--sp12);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text1);
+  font-family: var(--font-body);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.money-sign button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--text0);
+  box-shadow: var(--glow-sm);
+}
+
+@media (max-width: 520px) {
+  .phone-input,
+  .money-input { min-height: 48px; }
+
+  .phone-input-el,
+  .money-input-el { font-size: var(--fs-16); }
+}

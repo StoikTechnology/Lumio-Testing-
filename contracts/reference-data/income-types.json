@@ -1,0 +1,56 @@
+[
+  {
+    "id": "wage",
+    "icon": "Briefcase",
+    "label": "Wage or salary",
+    "hint": "Paid by an employer"
+  },
+  {
+    "id": "rental",
+    "icon": "Home",
+    "label": "Rental income",
+    "hint": "Investment property"
+  },
+  {
+    "id": "investment",
+    "icon": "TrendingUp",
+    "label": "Investment returns",
+    "hint": "Dividends and distributions"
+  },
+  {
+    "id": "family",
+    "icon": "Users",
+    "label": "Family benefits",
+    "hint": "Centrelink payments"
+  },
+  {
+    "id": "pension",
+    "icon": "Building2",
+    "label": "Pension or allowance",
+    "hint": "Age, disability or other Centrelink payments"
+  },
+  {
+    "id": "child",
+    "icon": "Baby",
+    "label": "Child support",
+    "hint": "Ordered by a court or agreed privately"
+  },
+  {
+    "id": "super",
+    "icon": "Landmark",
+    "label": "Super income",
+    "hint": "Paid from your super in retirement"
+  },
+  {
+    "id": "selfemployed",
+    "icon": "Receipt",
+    "label": "Self employed",
+    "hint": "Sole trader or company with an ABN"
+  },
+  {
+    "id": "other",
+    "icon": "Lightbulb",
+    "label": "Other income",
+    "hint": "Any other regular income"
+  }
+]

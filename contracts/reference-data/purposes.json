@@ -1,0 +1,68 @@
+[
+  {
+    "id": "renovation",
+    "icon": "Wrench",
+    "title": "Home improvements",
+    "hint": "Renovations and upgrades"
+  },
+  {
+    "id": "debt",
+    "icon": "DollarSign",
+    "title": "Debt consolidation",
+    "hint": "Combine your debts"
+  },
+  {
+    "id": "travel",
+    "icon": "Plane",
+    "title": "Holiday & travel",
+    "hint": "Flights and accommodation"
+  },
+  {
+    "id": "wedding",
+    "icon": "Heart",
+    "title": "Wedding",
+    "hint": "Ceremony and celebration costs"
+  },
+  {
+    "id": "education",
+    "icon": "GraduationCap",
+    "title": "Education",
+    "hint": "Courses and fees"
+  },
+  {
+    "id": "gap",
+    "icon": "Wallet",
+    "title": "Gap finance",
+    "hint": "Cover a shortfall in planned funds"
+  },
+  {
+    "id": "medical",
+    "icon": "Stethoscope",
+    "title": "Medical",
+    "hint": "Treatment and health costs"
+  },
+  {
+    "id": "furnishing",
+    "icon": "Sofa",
+    "title": "Furnishing",
+    "hint": "Furniture and homewares"
+  },
+  {
+    "id": "vehicle",
+    "icon": "Car",
+    "title": "Vehicle purchase",
+    "hint": "New or used car"
+  },
+  {
+    "id": "solar",
+    "icon": "Zap",
+    "title": "Solar or EV",
+    "hint": "Solar panels or an electric vehicle"
+  },
+  {
+    "id": "other",
+    "icon": "Lightbulb",
+    "title": "Other",
+    "hint": "Any other purpose"
+  }
+]

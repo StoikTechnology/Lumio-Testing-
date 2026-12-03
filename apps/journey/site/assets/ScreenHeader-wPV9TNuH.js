@@ -1,0 +1,3 @@
+import { JourneyIcon, stageIcon } from "./JourneyIcon.js";
+import { o as useJourney, ct as screens } from "./shield-check-BdBqE7n9.js";
+import{s as e}from"./shield-check-BdBqE7n9.js";import{l as t}from"./Button-BQk14aoZ.js";var n=e();function r({eyebrow:e,title:r,titleGradient:i,sub:a}){const {state}=useJourney();return(0,n.jsxs)(`div`,{className:`screen-header`,children:[e&&(0,n.jsxs)(`div`,{className:`screen-eyebrow`,children:[(0,n.jsx)(t,{size:10}),e]}),(0,n.jsxs)(`div`,{className:`screen-title`,children:[n.jsx(JourneyIcon,{name:stageIcon(screens[state.currentScreen]?.id),className:"lumio-heading-icon"}),r,i&&(0,n.jsxs)(`span`,{children:[` `,i]})]}),a&&(0,n.jsx)(`div`,{className:`screen-sub`,children:a})]})}export{r as t};

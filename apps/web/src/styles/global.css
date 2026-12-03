@@ -1,0 +1,349 @@
+@import './variables.css';
+@import './animations.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Scrolling to a field (focus, inline errors, find in page) keeps it clear of the topbar and the floating BtnRow */
+  scroll-padding-top: calc(var(--topbar-h) + var(--sp8));
+  scroll-padding-bottom: calc(var(--btnrow-h) + var(--sp16));
+  scroll-behavior: smooth;
+  background: var(--page-solid);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+html input,
+html select,
+html textarea {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+html button {
+  transition: opacity 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.15s ease;
+}
+
+body {
+  background: var(--bg0);
+  background-attachment: fixed;
+  color: var(--text0);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
+  line-height: 1.55;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── FOCUS: one visible ring for every interactive element ─── */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="radio"], [role="checkbox"], [role="switch"], [role="tab"], [role="slider"], [contenteditable="true"]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Visually hidden but read by screen readers (and still focusable when it is an input) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A visually hidden input inside a label (ChoiceCard, Chip): the label shows the focus ring */
+:where(label:not(.check-item)):has(> .sr-only:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+::-webkit-scrollbar-thumb {
+  background: var(--border2);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-corner { background: transparent; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+/* ─── LAYOUT ─────────────────────────────────────────────── */
+.app {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: transparent;
+}
+
+.screen-area {
+  flex: 1;
+  width: 100%;
+  /* bottom: clear of the floating BtnRow (its live height is --btnrow-h) */
+  padding: var(--content-py) var(--content-px) calc(var(--content-pb) + var(--btnrow-h));
+  background: transparent;
+}
+
+.screen-enter {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: transparent;
+}
+
+.g2 > *,
+.g3 > *,
+.grid-3 > *,
+.grid-4 > * {
+  min-width: 0;
+}
+
+/* ─── GRID UTILITIES ─────────────────────────────────────── */
+.g2     { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp14); }
+.g3     { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp12); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp10); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp10); }
+
+/* ─── TEXT UTILITIES ─────────────────────────────────────── */
+.text-small   { font-size: var(--fs-12); }
+.text-xs      { font-size: var(--fs-11); }
+.text-strong  { color: var(--text0); font-weight: 700; }
+.text-border2 { color: var(--text2); }
+.text-muted   { color: var(--text2); }
+.text-green   { color: var(--green-text); }
+.text-yellow  { color: var(--yellow-text); }
+.text-red     { color: var(--red-text); }
+.text-accent  { color: var(--accent); }
+
+/* ─── SPACING UTILITIES ──────────────────────────────────── */
+.mt-4  { margin-top: var(--sp4); }
+.mt-8  { margin-top: var(--sp8); }
+.mt-12 { margin-top: var(--sp12); }
+.mt-16 { margin-top: var(--sp16); }
+.mb-0  { margin-bottom: 0; }
+.mb-4  { margin-bottom: var(--sp4); }
+.mb-8  { margin-bottom: var(--sp8); }
+.mb-12 { margin-bottom: var(--sp12); }
+.mb-14 { margin-bottom: var(--sp14); }
+.mb-16 { margin-bottom: var(--sp16); }
+.mb-20 { margin-bottom: var(--sp20); }
+.mb-24 { margin-bottom: var(--sp24); }
+.mb-28 { margin-bottom: var(--sp28); }
+
+/* ─── FLEX UTILITIES ─────────────────────────────────────── */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-start   { display: flex; align-items: flex-start; }
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.flex-col     { display: flex; flex-direction: column; }
+.flex-end     { display: flex; justify-content: flex-end; }
+.gap-8        { gap: var(--sp8); }
+.gap-12       { gap: var(--sp12); }
+
+/* ─── DIVIDER ────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: var(--sp20) 0;
+}
+
+/* ─── VISIBILITY ─────────────────────────────────────────── */
+.hidden { display: none; }
+.hidden[hidden] { display: none; }
+
+/* ─── FORM BASE ──────────────────────────────────────────── */
+.fl {
+  display: block;
+  font-size: var(--fs-11);
+  color: var(--text2);
+  font-weight: 600;
+  margin-bottom: var(--sp6);
+  text-transform: uppercase;
+  letter-spacing: .65px;
+  font-family: var(--font-body);
+}
+
+.fl-hint {
+  display: block;
+  margin-top: var(--sp4);
+  font-size: var(--fs-12);
+  color: var(--text-small);
+  line-height: 1.45;
+}
+
+.inp,
+.sel {
+  width: 100%;
+  height: var(--control-h);
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r8);
+  color: var(--text0);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  padding: 0 var(--sp16);
+  outline: none;
+  font-family: var(--font-body);
+}
+
+.sel {
+  appearance: none;
+  cursor: pointer;
+  padding-right: var(--sp36);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6188' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.inp:focus,
+.sel:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-halo);
+}
+
+.inp:focus-visible,
+.sel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.inp::placeholder { color: var(--text-placeholder); }
+
+/* ─── VALIDATION (FormValidationLayer and the blocked Continue) ─── */
+.inp.error,
+.sel.error,
+.field-invalid,
+.inp[aria-invalid="true"],
+.sel[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: var(--error-halo);
+}
+
+.field-invalid-group {
+  border-radius: var(--r12);
+  box-shadow: 0 0 0 2px var(--redborder);
+}
+
+.field-validation-error,
+.field-missing-msg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: var(--sp6);
+  color: var(--red-text);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-missing-msg::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.fld { margin-bottom: var(--sp16); }
+.fld + .fld:last-child { margin-bottom: 0; }
+
+.error-msg {
+  font-size: var(--fs-12);
+  color: var(--red-text);
+  margin-top: var(--sp4);
+  font-weight: 500;
+}
+
+/* Mandatory field marker */
+.req-star { color: var(--red-text); font-weight: 800; margin-left: 2px; }
+
+/* ─── TAP TARGETS: small text buttons get a 44px hit area ─── */
+.tap-44 {
+  position: relative;
+}
+
+.tap-44::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, var(--tap-min));
+  height: max(100%, var(--tap-min));
+  transform: translate(-50%, -50%);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .screen-area { padding: var(--content-py) var(--sp28) calc(var(--content-pb) + var(--btnrow-h)); }
+}
+
+@media (max-width: 900px) {
+  .main-content { margin-left: 0; }
+  .screen-area  { padding: var(--sp20) var(--sp20) calc(var(--sp24) + var(--btnrow-h) + env(safe-area-inset-bottom)); }
+  .g2     { grid-template-columns: 1fr; }
+  .g3     { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 520px) {
+  .screen-area { padding: var(--sp16) var(--sp14) calc(var(--sp24) + var(--btnrow-h) + env(safe-area-inset-bottom)); }
+  .g3     { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+
+  /* 16px stops iOS zooming into a focused field */
+  .inp,
+  .sel {
+    min-height: 48px;
+    font-size: var(--fs-16);
+    padding-inline: var(--sp14);
+  }
+
+  .sh-sub-row { align-items: flex-start; }
+}
+
+@media (max-width: 360px) {
+  .screen-area { padding-inline: var(--sp12); }
+  .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Live estimates from the Lumio API: a newer result is on its way; keep the current one, dimmed slightly */
+.est-updating { opacity: .72; transition: opacity .2s ease; }
+.est-pending { color: var(--text2); }
+.est-offline { color: var(--yellow-text); }
+
+/* While a Sheet, Modal, date picker or the nav drawer is open, floating chrome steps aside (see ui/overlay.ts) */
+body[data-overlay-open] .al-fab,
+body[data-overlay-open] .floating-scroll-nav,
+body[data-overlay-open] .btn-row-float {
+  visibility: hidden;
+  pointer-events: none;
+}

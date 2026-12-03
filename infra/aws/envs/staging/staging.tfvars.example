@@ -1,0 +1,22 @@
+# Copy to staging.tfvars. Not secret, but environment specific; secrets go in the operator secret (scripts/init-secrets.sh).
+domain              = "staging.lumio.finance"
+route53_zone_id     = "Z0123456789ABCDEFGHIJ"
+staff_allowed_cidrs = ["203.0.113.10/32"]
+alarm_email         = "alerts@lumio.finance"
+images = {
+  api  = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-api-lambda@sha256:…"
+  jobs = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-jobs-lambda@sha256:…"
+  llm  = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-llm-lambda@sha256:…"
+}
+# Staging may use the simulated providers; production refuses them.
+app_settings = {
+  BUREAU_PROVIDER     = "simulated"
+  BANK_PROVIDER       = "simulated"
+  IDENTITY_PROVIDER   = "simulated"
+  COLLATERAL_PROVIDER = "simulated"
+}
+aurora_min_acu           = 0 # pauses when idle
+aurora_max_acu           = 4
+nat_gateways             = 1
+api_reserved_concurrency = 20
+log_retention_days       = 30

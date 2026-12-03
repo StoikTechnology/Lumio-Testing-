@@ -1,0 +1,19 @@
+.vim-how { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.vim-how button { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 12px 14px; border-radius: var(--r12); border: 1.5px solid var(--border); background: var(--surface-inner); color: var(--text0); font-family: var(--font-body); cursor: pointer; }
+.vim-how button svg { flex: none; margin-top: 2px; color: var(--accent); }
+.vim-how button strong { display: block; font-size: var(--fs-13); }
+.vim-how button small { display: block; font-size: var(--fs-12); color: var(--text2); margin-top: 2px; }
+.vim-how button.on { border-color: var(--accent); background: var(--surface-accent); }
+.sb { margin-top: 14px; padding: 18px; }
+.sb-badge { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-11); font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); }
+.sb-top h4 { font-family: var(--font-display); font-size: var(--fs-18); color: var(--text0); margin: 8px 0 6px; }
+.sb-top p { font-size: var(--fs-13); line-height: 1.55; color: var(--text1); margin: 0; }
+.sb-steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sb-steps li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: var(--r12); background: var(--surface-card); border: 1px solid var(--border); }
+.sb-steps li svg { flex: none; margin-top: 1px; color: var(--accent); }
+.sb-steps strong { display: block; font-size: var(--fs-13); color: var(--text0); }
+.sb-steps small { display: block; font-size: var(--fs-12); color: var(--text2); margin-top: 2px; line-height: 1.45; }
+.sb-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.sb-cats span { font-size: var(--fs-12); font-weight: 600; color: var(--text1); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border2); background: var(--surface-card); }
+.sb-note { font-size: var(--fs-11); color: var(--text2); margin-top: 12px; }
+@media (max-width: 640px) { .vim-how, .sb-steps { grid-template-columns: 1fr; } }

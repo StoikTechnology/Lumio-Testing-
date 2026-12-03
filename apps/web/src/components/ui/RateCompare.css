@@ -1,0 +1,36 @@
+/* Today's lowest rate on our panel: one line next to every estimated rate, and Anika's explanation. */
+.rate-low {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sp4);
+  font-size: var(--fs-11);
+  line-height: 1.4;
+  color: var(--text-small);
+}
+.rate-low svg { flex: none; margin-top: 1px; color: var(--text2); }
+.rate-low--best { color: var(--green-text); }
+.rate-low--best svg { color: var(--green-text); }
+
+.mlow {
+  border: 1px solid var(--border);
+  border-radius: var(--r12);
+  background: var(--surface-inner);
+  font-size: var(--fs-12);
+  color: var(--text1);
+}
+.mlow summary {
+  cursor: pointer;
+  padding: var(--sp10) var(--sp12);
+  font-weight: 700;
+  color: var(--accent);
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  list-style-position: inside;
+}
+.mlow summary:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--r12); }
+.mlow-body { display: flex; gap: var(--sp10); padding: 0 var(--sp12) var(--sp12); }
+.mlow-av { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.mlow-body p { margin: 0 0 var(--sp6); line-height: 1.55; }
+.mlow-body p:last-child { margin-bottom: 0; }
+.mlow-fact { color: var(--text0); font-weight: 600; }

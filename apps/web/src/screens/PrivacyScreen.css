@@ -1,0 +1,65 @@
+.priv-section {
+  border-bottom: 1px solid var(--border);
+}
+.priv-section:last-child { border-bottom: none; }
+
+.priv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--sp12) 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--text0);
+  font-family: var(--font-display);
+  text-align: left;
+  transition: color .18s;
+}
+.priv-head:hover { color: var(--accent); }
+.priv-chev { flex: none; transition: transform .2s; }
+.priv-chev.open { transform: rotate(180deg); }
+
+.priv-body {
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.7;
+  padding-bottom: var(--sp16);
+}
+
+/* Full documents (PF-1) */
+.priv-docs-lead { margin: 0 0 var(--sp12); font-size: var(--fs-13); color: var(--text1); }
+.priv-docs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp10); }
+.priv-doc {
+  display: flex;
+  align-items: center;
+  gap: var(--sp12);
+  min-height: var(--control-h-lg);
+  padding: var(--sp10) var(--sp14);
+  border: 1px solid var(--border2);
+  border-radius: var(--r12);
+  background: var(--surface-inner);
+  color: var(--text0);
+  text-decoration: none;
+}
+.priv-doc > svg:first-child { flex: none; color: var(--accent); }
+.priv-doc > svg:last-child { flex: none; margin-left: auto; color: var(--text2); }
+a.priv-doc:hover { border-color: var(--accent); background: var(--surface-hover); }
+.priv-doc-text { display: flex; flex-direction: column; min-width: 0; }
+.priv-doc-text strong { font-size: var(--fs-14); }
+.priv-doc-text small { font-size: var(--fs-12); color: var(--text-small); }
+.priv-doc--none { border-style: dashed; }
+
+/* Declarations: each one is a target for a blocked Continue (data-req="consent-N"). */
+.consent-row + .consent-row { border-top: 1px solid var(--border); }
+.consent-row .check-item { padding: var(--sp12) var(--sp6); }
+.consent-row.field-invalid-group .check-box:not(.checked) { border-color: var(--red); }
+.consent-versions { color: var(--text-small); }
+
+@media (max-width: 640px) {
+  .priv-docs { grid-template-columns: 1fr; }
+}

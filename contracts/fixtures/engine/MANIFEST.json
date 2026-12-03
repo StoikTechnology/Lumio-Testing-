@@ -1,0 +1,8 @@
+{
+  "seed": 20261005,
+  "journeys": 140,
+  "matrix": 200,
+  "generatedBy": "services/api/scripts/regenerate_fixtures.py",
+  "matrixVersion": "2.3.0",
+  "asOf": "2026-09-30"
+}

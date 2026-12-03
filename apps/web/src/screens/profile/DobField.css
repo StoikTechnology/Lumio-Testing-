@@ -1,0 +1,9 @@
+.dob-field { border: 0; padding: 0; margin: 0 0 var(--sp16); min-width: 0; }
+.dob-field legend { padding: 0; }
+.dob-inputs { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: var(--sp8); }
+.dob-part { display: flex; min-width: 0; }
+.dob-part .inp { text-align: center; letter-spacing: .5px; }
+.dob-field .field-validation-error svg { flex: none; }
+@media (max-width: 520px) {
+  .dob-part .inp { font-size: var(--fs-16); }
+}

@@ -1,0 +1,335 @@
+{
+  "version": "2026-11-09.2",
+  "note": "Digital currency security policy and providers. Shared by the API (app/engine/collateral.py, app/integrations/wallets) and the web (src/data/digitalCollateral.ts). Lending settings need credit sign off before go live (docs/DIGITAL_COLLATERAL.md).",
+  "products": {
+    "personal": {
+      "minimumLoan": 50000
+    },
+    "commercial-unsecured": {
+      "minimumLoan": 100000
+    }
+  },
+  "valuation": {
+    "priceSource": "Kraken (AUD markets)",
+    "staleAfterMinutes": 30,
+    "settlementNote": "The final value is set when your currency moves to the lender's custodian before settlement."
+  },
+  "assets": [
+    {
+      "code": "BTC",
+      "name": "Bitcoin",
+      "network": "bitcoin",
+      "decimals": 8,
+      "eligible": true,
+      "maxLvr": 0.5,
+      "marginCallLvr": 0.65,
+      "saleLvr": 0.8,
+      "krakenPair": "XBTAUD",
+      "aliases": [
+        "XBT",
+        "XXBT",
+        "XBT.F",
+        "BTC.F"
+      ]
+    },
+    {
+      "code": "ETH",
+      "name": "Ether",
+      "network": "ethereum",
+      "decimals": 18,
+      "eligible": true,
+      "maxLvr": 0.4,
+      "marginCallLvr": 0.6,
+      "saleLvr": 0.75,
+      "krakenPair": "ETHAUD",
+      "aliases": [
+        "XETH",
+        "ETH.F"
+      ]
+    },
+    {
+      "code": "SOL",
+      "name": "Solana",
+      "eligible": false,
+      "reason": "Only Bitcoin and Ether can secure a loan for now.",
+      "krakenPair": "SOLAUD",
+      "aliases": []
+    },
+    {
+      "code": "XRP",
+      "name": "XRP",
+      "eligible": false,
+      "reason": "Only Bitcoin and Ether can secure a loan for now.",
+      "krakenPair": "XRPAUD",
+      "aliases": [
+        "XXRP"
+      ]
+    },
+    {
+      "code": "USDT",
+      "name": "Tether",
+      "eligible": false,
+      "reason": "Stablecoins can't secure a loan for now.",
+      "krakenPair": "USDTAUD",
+      "aliases": []
+    },
+    {
+      "code": "USDC",
+      "name": "USD Coin",
+      "eligible": false,
+      "reason": "Stablecoins can't secure a loan for now.",
+      "krakenPair": "USDCAUD",
+      "aliases": []
+    },
+    {
+      "code": "ADA",
+      "name": "Cardano",
+      "eligible": false,
+      "reason": "Only Bitcoin and Ether can secure a loan for now.",
+      "krakenPair": "ADAAUD",
+      "aliases": []
+    },
+    {
+      "code": "DOGE",
+      "name": "Dogecoin",
+      "eligible": false,
+      "reason": "Only Bitcoin and Ether can secure a loan for now.",
+      "krakenPair": "XDGAUD",
+      "aliases": [
+        "XDG",
+        "XXDG"
+      ]
+    }
+  ],
+  "demoPricesAud": {
+    "BTC": 165000,
+    "ETH": 6200,
+    "SOL": 290,
+    "XRP": 3.6,
+    "USDT": 1.52,
+    "USDC": 1.52,
+    "ADA": 1.05,
+    "DOGE": 0.36
+  },
+  "providers": [
+    {
+      "id": "binance",
+      "name": "Binance",
+      "monogram": "BN",
+      "method": "api_key",
+      "transfer": "yes",
+      "fields": [
+        "apiKey",
+        "apiSecret"
+      ],
+      "fieldLabels": {
+        "apiKey": "API key",
+        "apiSecret": "Secret key"
+      },
+      "steps": [
+        "Log in to Binance on a computer and open API Management from your account menu.",
+        "Create an API key with a system generated key, and name it Lumio.",
+        "Leave only Enable Reading turned on. Don't allow trading, transfers or withdrawals.",
+        "Copy the API key and the secret key into the boxes below."
+      ],
+      "helpUrl": null,
+      "ownership": "proof"
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "monogram": "KR",
+      "method": "api_key",
+      "transfer": "yes",
+      "fields": [
+        "apiKey",
+        "apiSecret"
+      ],
+      "fieldLabels": {
+        "apiKey": "API key",
+        "apiSecret": "Private key"
+      },
+      "steps": [
+        "Log in to Kraken Pro and open Settings, then API.",
+        "Create a new API key and name it Lumio.",
+        "Under Funds permissions, tick Query only. Leave every other permission off.",
+        "Copy the API key and the private key into the boxes below."
+      ],
+      "helpUrl": "https://support.kraken.com/gb/articles/how-to-create-an-api-key-on-kraken-pro",
+      "ownership": "proof"
+    },
+    {
+      "id": "coinspot",
+      "name": "CoinSpot",
+      "monogram": "CS",
+      "method": "api_key",
+      "transfer": "yes",
+      "fields": [
+        "apiKey",
+        "apiSecret"
+      ],
+      "fieldLabels": {
+        "apiKey": "API key",
+        "apiSecret": "Secret"
+      },
+      "steps": [
+        "Log in to CoinSpot and open Settings, then API Keys.",
+        "Generate a new key and choose Read Only.",
+        "Copy the key and the secret into the boxes below."
+      ],
+      "helpUrl": "https://www.coinspot.com.au/api",
+      "ownership": "proof"
+    },
+    {
+      "id": "swyftx",
+      "name": "Swyftx",
+      "monogram": "SX",
+      "method": "api_key",
+      "transfer": "yes",
+      "fields": [
+        "apiKey"
+      ],
+      "fieldLabels": {
+        "apiKey": "API key"
+      },
+      "steps": [
+        "Log in to Swyftx and open your profile, then API Keys.",
+        "Create a new key and name it Lumio.",
+        "Choose a read only setup with no buying, selling, depositing or withdrawing.",
+        "Copy the API key into the box below."
+      ],
+      "helpUrl": "https://support.swyftx.com/en/articles/11741087-create-an-api-key",
+      "ownership": "api"
+    },
+    {
+      "id": "moomoo",
+      "name": "moomoo",
+      "monogram": "MM",
+      "method": "oauth",
+      "transfer": "confirm",
+      "fields": [],
+      "steps": [
+        "Select Continue to moomoo and sign in with your moomoo ID.",
+        "Approve read access to your account. Lumio never asks for permission to trade.",
+        "You'll come straight back here with your holdings."
+      ],
+      "helpUrl": "https://open.moomoo.com/",
+      "ownership": "proof"
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "monogram": "RV",
+      "method": "statement",
+      "transfer": "no",
+      "fields": [],
+      "steps": [
+        "In the Revolut app, open Crypto and download your latest crypto statement as a PDF.",
+        "Upload it below. Our team checks it against your application."
+      ],
+      "helpUrl": "https://help.revolut.com/en-AU/",
+      "ownership": "statement"
+    },
+    {
+      "id": "cmc",
+      "name": "CMC Markets (CMC Invest)",
+      "monogram": "CMC",
+      "method": "statement",
+      "transfer": "no",
+      "fields": [],
+      "steps": [
+        "In CMC Invest, download a portfolio statement that shows your crypto holdings.",
+        "Upload it below. Our team checks it against your application."
+      ],
+      "helpUrl": "https://www.cmcmarkets.com/en-au/stockbroking/learn/getting-started/cmc-invest-crypto-guide",
+      "ownership": "statement"
+    },
+    {
+      "id": "wallet",
+      "name": "Your own wallet",
+      "monogram": "W",
+      "method": "address",
+      "transfer": "yes",
+      "fields": [
+        "address"
+      ],
+      "fieldLabels": {
+        "address": "Public wallet address"
+      },
+      "steps": [
+        "Open your wallet app or hardware wallet and copy a Bitcoin or Ethereum receiving address.",
+        "Paste it below. We only read the public balance.",
+        "Never share your recovery phrase or private key. Lumio will never ask for them."
+      ],
+      "helpUrl": null,
+      "ownership": "self_custody"
+    }
+  ],
+  "transferNotes": {
+    "yes": "Can be moved to the lender's custodian.",
+    "confirm": "We'll confirm with you that these can be moved to the lender's custodian.",
+    "no": "Counted as an asset, but it can't secure the loan: this platform doesn't let you move crypto out."
+  },
+  "continueChecks": {
+    "not_offered": "Digital currency security isn't available for this loan. Choose another option",
+    "below_minimum": "Digital currency security needs a larger loan. Increase the amount or choose another option",
+    "connect": "Connect where your digital currency is held",
+    "no_eligible": "None of your connected currency can secure the loan. Connect another account or choose another option",
+    "pledge": "Choose how much currency to pledge",
+    "short": "Pledge more currency to cover your loan amount",
+    "declare": "Confirm you understand how digital currency security works",
+    "prove": "Show us each account is in your name"
+  },
+  "ownership": {
+    "note": "How we check each account is in the applicant's name. api: the provider returns the account holder's name and we compare it. proof: the applicant uploads a screenshot or statement showing their name, and our team checks it. statement: our team checks the name on the statement they uploaded. self_custody: a wallet has no name; control is shown when the currency moves to the lender's custodian.",
+    "statuses": {
+      "matched": {
+        "label": "In your name",
+        "tone": "ok",
+        "pledgeable": true,
+        "confirmed": true
+      },
+      "verified": {
+        "label": "In your name, checked by our team",
+        "tone": "ok",
+        "pledgeable": true,
+        "confirmed": true
+      },
+      "self_custody": {
+        "label": "Your own wallet",
+        "tone": "ok",
+        "pledgeable": true,
+        "confirmed": true
+      },
+      "in_review": {
+        "label": "Our team is checking the name",
+        "tone": "wait",
+        "pledgeable": true,
+        "confirmed": false
+      },
+      "proof_needed": {
+        "label": "Show it's in your name",
+        "tone": "action",
+        "pledgeable": false,
+        "confirmed": false,
+        "reason": "Show us this account is in your name before it can secure your loan."
+      },
+      "mismatch": {
+        "label": "In another name",
+        "tone": "bad",
+        "pledgeable": false,
+        "confirmed": false,
+        "reason": "This account is in another name. Only accounts in your name can secure your loan."
+      },
+      "rejected": {
+        "label": "Not confirmed as yours",
+        "tone": "bad",
+        "pledgeable": false,
+        "confirmed": false,
+        "reason": "Our team couldn't confirm this account is in your name. Upload another screenshot or statement that shows your full name."
+      }
+    },
+    "proofHelp": "Upload a screenshot or statement from {provider} that shows your full name and your crypto balances. Our team checks it against your application.",
+    "selfCustodyNote": "A wallet doesn't carry a name. You show it's yours when you move the currency to the lender's custodian."
+  }
+}

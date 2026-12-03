@@ -1,0 +1,1 @@
+import{l as e,mt as t,p as n,yt as r}from"./shield-check-BdBqE7n9.js";var i=r(t(),1);function a(t,r){let[a,o]=(0,i.useState)(null);return(0,i.useEffect)(()=>{e({missing:t})},[t]),(0,i.useEffect)(()=>()=>e(null),[]),{onContinue:()=>{if(t.length){o(Date.now()),n(t);return}o(null),r()},missing:t,blockedAt:t.length?a:null}}export{a as t};

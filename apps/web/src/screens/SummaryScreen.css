@@ -1,0 +1,240 @@
+/* ─── ANIKA HERO ──────────────────────────────────────────── */
+.anika-hero {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--card-shadow);
+}
+
+.ah-top {
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Desktop-first: original horizontal premium layout */
+.ah-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ah-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ah-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ah-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Desktop: show far-right badge, hide inline badge */
+.ah-badge-desktop { display: flex; }
+.ah-badge-mobile  { display: none; }
+
+.ah-title {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--hover);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 5px;
+}
+
+.ah-narrative {
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.65;
+  font-family: var(--font-ai);
+}
+
+/* ─── METRICS ─────────────────────────────────────────────── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.metric-box {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--r8);
+  padding: 12px 14px;
+}
+
+.metric-box:hover {
+  border-color: var(--border2);
+}
+
+.metric-lbl {
+  font-size: var(--fs-11);
+  color: var(--text2);
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.metric-val {
+  font-size: var(--fs-18);
+  font-weight: 700;
+  color: var(--text0);
+  font-family: var(--font-mono);
+  margin-bottom: 2px;
+  letter-spacing: -.3px;
+}
+
+.metric-sub {
+  font-size: var(--fs-11);
+  color: var(--text2);
+}
+
+/* ─── DTI SECTION ─────────────────────────────────────────── */
+.ah-bottom {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dti-track {
+  height: 6px;
+  background: var(--surface-inner);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.dti-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--green);
+  transition: width .45s ease;
+}
+
+.dti-narrative {
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.65;
+  background: var(--surface-inner);
+  border-radius: var(--r8);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+/* ─── SUBMIT CARD ─────────────────────────────────────────── */
+.submit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.submit-card-content {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.submit-trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.submit-trust-icon {
+  flex-shrink: 0;
+  margin: 0 2px 0 0;
+}
+
+.submit-trust-text {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.submit-cta {
+  flex-shrink: 0;
+}
+
+/* Tablet breakpoint: stack on narrow tablets for better wrapping */
+@media (max-width: 768px) {
+  .submit-card {
+    gap: 12px;
+  }
+
+  .submit-card-content {
+    flex: 1 1 100%;
+  }
+
+  .submit-cta {
+    width: 100%;
+  }
+}
+
+/* Tablet / Mobile: stacked readable layout */
+@media (max-width: 1023px) {
+  .ah-row {
+    justify-content: flex-start;
+  }
+
+  /* Swap badge visibility */
+  .ah-badge-desktop { display: none; }
+  .ah-badge-mobile  {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .ah-top {
+    padding: 16px;
+  }
+
+  .ah-bottom {
+    padding: 14px 16px;
+  }
+
+  .ah-left {
+    gap: 10px;
+  }
+
+  .ah-narrative {
+    font-size: var(--fs-13);
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

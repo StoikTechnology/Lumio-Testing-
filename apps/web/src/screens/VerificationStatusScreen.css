@@ -1,0 +1,47 @@
+/* Verification status (AM-7): an honest checklist. */
+.vstat-page { width: 100%; max-width: 760px; }
+
+.vstat-card {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r22);
+  padding: var(--sp24);
+  box-shadow: var(--card-shadow);
+}
+
+.vstat-heading { margin: 0 0 var(--sp6); font-size: var(--fs-18); font-weight: 700; color: var(--text0); }
+.vstat-heading--done { color: var(--green-text); }
+.vstat-lead { margin: 0 0 var(--sp16); font-size: var(--fs-14); color: var(--text1); line-height: 1.55; }
+
+.vstat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vstat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp12);
+  padding: var(--sp14) 0;
+  border-top: 1px solid var(--border);
+}
+.vstat-row-body { flex: 1; min-width: 0; }
+.vstat-row-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp8); flex-wrap: wrap; }
+.vstat-row-title { font-size: var(--fs-14); font-weight: 700; color: var(--text0); }
+.vstat-row-state { font-size: var(--fs-12); font-weight: 600; color: var(--text-small); }
+.vstat-row-state--done { color: var(--green-text); }
+.vstat-row-state--todo { color: var(--red-text); }
+.vstat-row-state--review { color: var(--yellow-text); }
+.vstat-row-detail { margin: var(--sp4) 0 0; font-size: var(--fs-13); color: var(--text1); line-height: 1.5; }
+.vstat-row-action { flex-shrink: 0; align-self: center; }
+
+.vstat-ico { flex-shrink: 0; color: var(--text2); margin-top: 1px; }
+.vstat-ico--done { color: var(--green); }
+.vstat-ico--todo { color: var(--red); }
+.vstat-ico--review { color: var(--yellow); }
+.vstat-spin { animation: vstat-spin 1s linear infinite; }
+@keyframes vstat-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vstat-spin { animation: none; } }
+
+@media (max-width: 640px) {
+  .vstat-card { padding: var(--sp16); }
+  .vstat-row { flex-wrap: wrap; }
+  .vstat-row-action { margin-left: calc(20px + var(--sp12)); }
+}
+.vstat-guide { margin-top: var(--sp16); }

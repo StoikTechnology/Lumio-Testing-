@@ -1,0 +1,1 @@
+import{s as e}from"./shield-check-BdBqE7n9.js";import{t}from"./Icon-WHWbIJbM.js";var n=e();function r({name:e,children:r,size:i=`md`,iconSize:a,className:o=``,style:s,...c}){let l=e?(0,n.jsx)(t,{name:e,size:a??15}):r;return(0,n.jsx)(`div`,{className:[`icon-badge`,o].filter(Boolean).join(` `),style:s,...c,children:l})}export{r as t};

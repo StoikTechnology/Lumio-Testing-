@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#faf3ff"/><stop offset="1" stop-color="#e4d3fb"/></linearGradient>
+<linearGradient id="purple" x2=".8" y2="1"><stop stop-color="#c49fff"/><stop offset=".55" stop-color="#9063ed"/><stop offset="1" stop-color="#6740c4"/></linearGradient>
+<linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffaff"/><stop offset="1" stop-color="#ddc9ff"/></linearGradient>
+<linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff3b3"/><stop offset="1" stop-color="#e9a145"/></linearGradient>
+<linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#cbffe9"/><stop offset="1" stop-color="#6cc9a9"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/>
+<ellipse cx="32" cy="51" rx="23" ry="5" fill="#614293" opacity=".15"/>
+<rect x="48" y="26" width="8" height="13" rx="3" fill="#7352ad"/><rect x="9" y="20" width="42" height="25" rx="7" fill="#6543a9" transform="translate(0 3)"/><rect x="9" y="20" width="42" height="25" rx="7" fill="url(#purple)"/><path d="m32 23-9 12h7l-2 8 13-14h-8l2-6z" fill="url(#mint)"/>
+</svg>

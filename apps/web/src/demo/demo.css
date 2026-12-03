@@ -1,0 +1,84 @@
+/* Demo build only (src/demo/boot.ts): Python start-up progress, then the Demo chip with Reset demo. */
+.demo-status {
+  position: fixed;
+  left: var(--sp16);
+  bottom: var(--sp16);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--sp8);
+  max-width: min(420px, calc(100vw - 2 * var(--sp16)));
+  padding: var(--sp8) var(--sp12);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-pill);
+  background: var(--surface-sheet);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  color: var(--text0);
+  font: 500 var(--fs-13) / 1.3 var(--font-body);
+}
+
+.demo-status__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--surface-active);
+}
+
+.demo-status[data-state="loading"] .demo-status__dot { animation: demo-pulse 1.2s ease-in-out infinite; }
+.demo-status[data-state="ready"] .demo-status__dot,
+.demo-status[data-state="idle"] .demo-status__dot { background: var(--green); box-shadow: 0 0 0 4px var(--greenbg); }
+.demo-status[data-state="failed"] .demo-status__dot { background: var(--red); box-shadow: 0 0 0 4px var(--redbg); }
+.demo-status[data-state="failed"] { border-color: var(--redborder); border-radius: var(--r16); }
+
+.demo-status__label { min-width: 0; }
+
+.demo-status__bar {
+  flex: none;
+  width: 72px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-active);
+}
+
+.demo-status__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accentg-h);
+  transition: width .3s ease;
+}
+
+.demo-status[data-state="idle"] .demo-status__bar,
+.demo-status[data-state="failed"] .demo-status__bar { display: none; }
+
+.demo-status__reset {
+  flex: none;
+  min-height: 28px;
+  padding: 0 var(--sp6);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 var(--fs-13) / 1 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.demo-status__reset:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r6); }
+.demo-status[data-state="loading"] .demo-status__reset { display: none; }
+
+/* Phones: above the floating Continue bar. */
+@media (width <= 760px) {
+  .demo-status { left: var(--sp8); bottom: calc(var(--btnrow-h) + var(--sp12)); font-size: var(--fs-12); }
+}
+
+@keyframes demo-pulse { 50% { opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-status[data-state="loading"] .demo-status__dot { animation: none; }
+  .demo-status__fill { transition: none; }
+}

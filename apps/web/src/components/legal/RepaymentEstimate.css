@@ -1,0 +1,29 @@
+.re { margin-top: 4px; }
+.rd { margin-top: 10px; border: 1px solid var(--border); border-radius: var(--r12); background: var(--surface-inner); padding: 12px 14px; }
+.rd-anika { display: flex; gap: 10px; align-items: flex-start; }
+.rd-av { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-card); border: 1px solid var(--border2); padding: 3px; }
+.rd-who { font-size: var(--fs-11); font-weight: 800; letter-spacing: .3px; color: var(--accent); text-transform: uppercase; margin-bottom: 3px; }
+.rd-anika p { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--text1); }
+.rd-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap-min); margin-top: var(--sp4); border: 0; background: none; padding: 0; color: var(--accent); font-family: var(--font-body); font-size: var(--fs-12); font-weight: 700; cursor: pointer; }
+.rd-chev { transition: transform .2s ease; }
+.rd-chev.on { transform: rotate(180deg); }
+.rd-legal { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border2); display: flex; flex-direction: column; gap: 10px; }
+.rd-legal h5 { margin: 0 0 3px; font-size: var(--fs-12); font-weight: 800; color: var(--text0); }
+.rd-legal p { margin: 0; font-size: var(--fs-12); line-height: 1.55; color: var(--text1); }
+.rd-em { padding: 10px; border-radius: var(--r8); background: var(--yellowbg); border: 1px solid var(--yellowborder); }
+.rd-cfg { display: flex; gap: 6px; align-items: center; font-size: var(--fs-12); color: var(--yellow-text); }
+.rd-compact { padding: 10px 12px; }
+.rd-compact .rd-anika p { font-size: var(--fs-12); }
+.rd-toggle-0 { margin-top: 0; }
+.al-body .rd { margin-top: 8px; background: transparent; border-style: dashed; }
+
+/* Your matches figure style: superscript $, large number, then "a week*" */
+.re-fig { font-family: var(--font-display); font-size: var(--fs-32); font-weight: 800; letter-spacing: -.5px; line-height: 1.1; color: var(--text0); text-align: right; white-space: nowrap; }
+.re-fig sup { font-size: var(--fs-18); vertical-align: top; position: relative; top: .25em; margin-right: 1px; }
+.re-fig em { font-style: normal; font-size: var(--fs-13); font-weight: 700; color: var(--text1); margin-left: 3px; }
+/* Neutral until there's something to estimate (PF-6) */
+.repay-box.re-empty { background: var(--surface-inner); border-style: dashed; border-color: var(--border2); }
+.repay-box.re-empty .rb-sub { font-size: var(--fs-13); color: var(--text1); }
+.re .rb-also { font-size: var(--fs-13); font-weight: 600; color: var(--text1); text-align: right; margin-top: 2px; }
+.re .rb-low { justify-content: flex-end; text-align: right; display: flex; margin-top: var(--sp4); }
+.re-mlow { margin-top: var(--sp10); }

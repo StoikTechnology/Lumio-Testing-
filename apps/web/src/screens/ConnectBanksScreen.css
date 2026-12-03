@@ -1,0 +1,81 @@
+/* Connect your bank (AM-3, AM-9): one screen, standard cards, the global Continue bar. */
+.cb-screen .card + .card { margin-top: var(--sp16); }
+.cb-screen .card { margin-bottom: 0; }
+
+.cb-muted {
+  margin: 0;
+  font-size: var(--fs-14);
+  color: var(--text1);
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+  gap: var(--sp6);
+  flex-wrap: wrap;
+}
+.cb-card-lead { margin-bottom: var(--sp14); }
+
+.cb-simulated {
+  display: flex;
+  gap: var(--sp10);
+  align-items: flex-start;
+  margin-bottom: var(--sp16);
+  padding: var(--sp12) var(--sp14);
+  border-radius: var(--r16);
+  border: 1px dashed var(--yellowborder);
+  background: var(--yellowbg);
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.5;
+}
+.cb-simulated svg { color: var(--yellow-text); flex-shrink: 0; margin-top: 2px; }
+.cb-simulated strong { color: var(--text0); }
+
+.cb-banks .choice-card,
+.cb-months .choice-card { min-height: var(--control-h-lg); }
+
+.cb-points {
+  list-style: none;
+  margin: 0 0 var(--sp14);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp8);
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.5;
+}
+.cb-points li { display: flex; gap: var(--sp8); align-items: flex-start; }
+.cb-points svg { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+
+.cb-connected-row { display: flex; align-items: center; gap: var(--sp12); flex-wrap: wrap; }
+.cb-connected-body { flex: 1; min-width: 200px; }
+.cb-connected-title { margin: 0 0 var(--sp4); font-size: var(--fs-16); font-weight: 700; color: var(--text0); }
+.cb-connected-icon { color: var(--green); flex-shrink: 0; }
+.cb-pending .cb-connected-icon { color: var(--accent); }
+.cb-alt-icon { color: var(--accent); flex-shrink: 0; }
+.cb-screen .cb-alt { margin-top: var(--sp16); }
+
+.cb-error {
+  margin-top: var(--sp14);
+  padding: var(--sp10) var(--sp12);
+  border-radius: var(--r12);
+  border: 1px solid var(--redborder);
+  background: var(--redbg);
+  color: var(--red-text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.cb-spin { animation: cb-spin 1s linear infinite; }
+@keyframes cb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cb-spin { animation: none; } }
+
+.cb-modal-actions { display: flex; justify-content: flex-end; gap: var(--sp8); flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .cb-connected-row > .btn { width: 100%; }
+}
+
+/* Short bank names: two across even on phone, so the list stays compact. */
+.cb-screen .cb-banks { grid-template-columns: 1fr 1fr; gap: var(--sp10); }
+@media (min-width: 1100px) { .cb-screen .cb-banks { grid-template-columns: repeat(3, 1fr); } }

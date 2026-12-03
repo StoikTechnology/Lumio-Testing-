@@ -1,0 +1,132 @@
+/* ─────────────────────────────────────────────────────────────────
+   AnikaInsightCard — variant overrides only.
+   All base layout/animation styles come from AnikaPanel.css.
+   ───────────────────────────────────────────────────────────────── */
+
+/* Tighten default bottom margin for inline usage */
+[class*="anic--"] { margin-bottom: var(--sp14); }
+
+/* ── Variant: warning (yellow) ──────────────────────────────────── */
+.anic--warning {
+  border-left: 2px solid var(--yellow);
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.06) 0%,
+    var(--surface-card) 55%
+  );
+}
+.anika-panel.anic--warning::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 158, 11, 0.26),
+    transparent
+  );
+}
+
+/* ── Variant: error (red) ───────────────────────────────────────── */
+.anic--error {
+  border-left: 2px solid var(--red);
+  background: linear-gradient(
+    135deg,
+    rgba(244, 63, 94, 0.06) 0%,
+    var(--surface-card) 55%
+  );
+}
+.anika-panel.anic--error::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 63, 94, 0.26),
+    transparent
+  );
+}
+
+/* ── Variant: info (purple — default palette) ───────────────────── */
+.anic--info {
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(
+    135deg,
+    rgba(124,58,237,.08) 0%,
+    rgba(236,72,153,.03) 30%,
+    var(--surface-card) 60%
+  );
+}
+/* info keeps the default purple ::before from anika-panel */
+
+/* ── Variant: success (green) ───────────────────────────────────── */
+.anic--success {
+  border-left: 2px solid var(--green);
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.06) 0%,
+    var(--surface-card) 55%
+  );
+}
+.anika-panel.anic--success::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 185, 129, 0.26),
+    transparent
+  );
+}
+
+/* ── Status title color per variant ────────────────────────────── */
+.anic-status            { font-size: var(--fs-12); font-weight: 600; }
+.anic-status--warning   { color: var(--yellow-text); }
+.anic-status--error     { color: var(--red-text); }
+.anic-status--info      { color: var(--accent); }
+.anic-status--success   { color: var(--green-text); }
+
+/* ── Summary callout ────────────────────────────────────────────── */
+@keyframes anic-callout-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.anic-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: var(--r8);
+  font-family: var(--font-body);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.55;
+  animation: anic-callout-in 0.28s ease-out both;
+}
+
+.anic-callout-badge {
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+  margin-top: 1px;
+  opacity: 0.9;
+}
+
+.anic-callout--warning {
+  background: rgba(245, 158, 11, 0.08);
+  color: rgba(245, 158, 11, 0.88);
+}
+.anic-callout--error {
+  background: rgba(244, 63, 94,  0.08);
+  color: rgba(244, 63, 94,  0.88);
+}
+.anic-callout--info {
+  background: rgba(124,58,237, 0.08);
+  color: var(--text2);
+}
+.anic-callout--success {
+  background: rgba(16, 185, 129, 0.08);
+  color: rgba(16, 185, 129, 0.88);
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .anic-callout { animation: none; }
+}
+
+/* Message plus static content (a list of suggestions) stacked in the body */
+.ap-body--rich { flex-direction: column; gap: var(--sp10); }

@@ -1,0 +1,186 @@
+/* ─── Joint Applicant Card ──────────────────────────────────── */
+@keyframes jt-panel-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.jt-card {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r22);
+  padding: 20px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--card-shadow);
+}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.jt-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jt-icon-box {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: var(--r12);
+  background: var(--surface-active);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hover);
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.jt-header:hover .jt-icon-box {
+  background: rgba(124,58,237, 0.24);
+  border-color: var(--accent2);
+}
+
+.jt-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.jt-title {
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--text0);
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+.jt-sub {
+  font-size: var(--fs-12);
+  color: var(--text1);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ─── Expandable Panel ───────────────────────────────────────── */
+.jt-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  animation: jt-panel-in 0.22s ease forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ─── Compact Info Card ──────────────────────────────────────── */
+.jt-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-accent);
+  border: 1px solid rgba(124,58,237, 0.20);
+  border-radius: var(--r12);
+  padding: 11px 13px;
+}
+
+.jt-info-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: var(--r8);
+  background: rgba(124,58,237, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hover);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.jt-info-text {
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ─── Form Fields Grid ───────────────────────────────────────── */
+.jt-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.jt-fields .fld {
+  margin-bottom: 0;
+}
+
+/* ─── CTA (the shared Button) ─────────────────────────────────── */
+.jt-cta { width: 100%; }
+
+
+
+/* ─── Sent Confirmation ──────────────────────────────────────── */
+.jt-sent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--greenbg);
+  border: 1px solid var(--greenborder);
+  border-radius: var(--r12);
+  padding: 11px 13px;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--green-text);
+  line-height: 1.45;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────── */
+@media (max-width: 540px) {
+  .jt-card {
+    padding: 16px;
+  }
+
+  .jt-fields {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .jt-panel {
+    gap: 12px;
+  }
+
+  .jt-sub {
+    font-size: var(--fs-12);
+  }
+}
+
+@media (max-width: 380px) {
+  .jt-icon-box {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .jt-title {
+    font-size: var(--fs-14);
+  }
+
+}
+
+.jt-confirm { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 14px; font-size: var(--fs-13); color: var(--text1); line-height: 1.5; cursor: pointer; }
+.jt-confirm input { margin-top: 3px; accent-color: var(--accent); }
+.jt-status { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: var(--r12); border: 1px solid var(--border); background: var(--surface-inner); }
+.jt-status-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.jt-pill { font-size: var(--fs-11); font-weight: 700; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--border2); color: var(--text1); }
+.jt-pill.info { color: var(--accent); border-color: var(--accent); }
+.jt-pill.warn { color: var(--yellow-text); background: var(--yellowbg); border-color: var(--yellowborder); }
+.jt-pill.ok { color: var(--green-text); background: var(--greenbg); border-color: var(--greenborder); }
+.jt-sent-to { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-12); color: var(--text2); }
+.jt-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.jt-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: var(--accent); font-family: var(--font-body); font-size: var(--fs-13); font-weight: 700; cursor: pointer; text-decoration: none; }
+.jt-demo { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); color: var(--text2); }
+.jt-demo code { font-weight: 800; letter-spacing: 2px; background: var(--surface-card); border: 1px solid var(--border2); border-radius: 4px; padding: 1px 6px; color: var(--text0); }

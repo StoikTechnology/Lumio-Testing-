@@ -1,0 +1,316 @@
+/* ─── Vehicle fields ─────────────────────────────────────────────── */
+@keyframes veh-fields-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.veh-fields {
+  animation: veh-fields-in .22s ease forwards;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp16);
+  padding-top: var(--sp4);
+}
+
+/* Zero out fld bottom margin — gap on the parent handles row spacing */
+.veh-fields .fld { margin-bottom: 0; }
+
+/* 2-col row: Year/Make, Model/Variant */
+.veh-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp14);
+}
+
+/* Mobile — stack to single column */
+@media (max-width: 480px) {
+  .veh-row-2   { grid-template-columns: 1fr; gap: var(--sp12); }
+  .veh-fields  { gap: var(--sp12); }
+}
+
+/* ─── Secure loan card header ──────────────────────────────────── */
+.sec-loan-hd { margin-bottom: 16px; }
+
+.sec-loan-hd .card-title { margin-bottom: 6px; }
+
+.sec-loan-sub {
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.55;
+  margin: 0;
+  padding-left: 48px;
+}
+
+.sec-loan-hd + .anika-panel { margin-bottom: 16px; }
+
+@media (max-width: 480px) {
+  .sec-loan-sub { padding-left: 0; }
+}
+
+.cond-panel {
+  background: var(--yellowbg);
+  border: 1px solid var(--yellowborder);
+  border-radius: var(--r12);
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: none;
+}
+.cond-panel.show { display: block; }
+
+.mp-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r22);
+  overflow: hidden;
+  margin-top: 14px;
+  display: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--card-shadow);
+}
+.mp-card.show { display: block; }
+
+.mp-top {
+  background: var(--surface-accent);
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.mp-title { font-family: var(--font-display); font-size: var(--fs-18); font-weight: 700; margin-bottom: 5px; }
+.mp-sub   { font-size: var(--fs-13); color: var(--text1); line-height: 1.6; }
+
+.mp-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.mp-stat     { text-align: center; }
+.mp-stat-val {
+  font-family: var(--font-mono);
+  font-size: var(--fs-18); font-weight: 800;
+  color: var(--hover);
+  letter-spacing: -.3px;
+}
+.mp-stat-lbl { font-size: var(--fs-11); color: var(--text2); }
+
+.mp-cars {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.mp-car {
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r12);
+  overflow: hidden; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.mp-car:hover {
+  border-color: var(--border2);
+  background: var(--surface-hover);
+}
+.mp-car-img {
+  height: 72px;
+  background: var(--surface-inner);
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--fs-32);
+  border-bottom: 1px solid var(--border);
+}
+.mp-car-info  { padding: 10px 12px; }
+.mp-car-name  { font-size: var(--fs-12); font-weight: 700; margin-bottom: 2px; font-family: var(--font-display); }
+.mp-car-price { font-size: var(--fs-14); font-weight: 800; color: var(--hover); font-family: var(--font-mono); }
+.mp-car-sub   { font-size: var(--fs-11); color: var(--text2); margin-top: 2px; }
+.mp-cta-row   {
+  padding: 14px 22px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+}
+
+/* ─── Loan amount & term guidance ──────────────────────────────── */
+.amount-term-guide {
+  padding-left: 48px;
+  margin-top: -4px;
+  margin-bottom: 18px;
+}
+
+.amount-term-body {
+  font-size: var(--fs-14);
+  color: var(--text1);
+  line-height: 1.55;
+  margin: 0 0 9px 0;
+}
+
+.amount-term-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--fs-12);
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.amount-term-hint svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--hover);
+  opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  .amount-term-guide { padding-left: 0; }
+}
+
+.loan-term-helper {
+  margin-top: 8px;
+  font-size: var(--fs-12);
+  color: var(--yellow-text);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.88;
+}
+
+/* ─── Security forced-lock notice (loan > $70k) ─────────────────── */
+.sec-lock-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 14px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--r8);
+  font-size: var(--fs-13);
+  color: var(--yellow-text);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.sec-lock-notice svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Single locked card shown when security is forced */
+.sec-forced-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r12);
+  border: 1px solid var(--hover);
+  background: var(--surface-active);
+  pointer-events: none;
+  user-select: none;
+}
+.sec-forced-body { flex: 1; min-width: 0; }
+
+/* Asset-type card in locked state */
+.sec-type-card--locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Asset-type card disabled (non-vehicle when loan > $70k) */
+.sec-type-card--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ─── Security asset type selection ─────────────────────────────── */
+@keyframes sec-type-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sec-type-section {
+  margin-top: 16px;
+  animation: sec-type-in .2s ease forwards;
+}
+
+.sec-type-hd { margin-bottom: 10px; }
+
+.sec-type-lbl {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .65px;
+}
+
+.sec-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sec-type-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: var(--r12);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-card);
+  cursor: pointer;
+  position: relative;
+  transition: border-color .18s ease, background .18s ease;
+}
+.sec-type-card:not(.on):hover {
+  border-color: var(--border2);
+  background: var(--surface-hover);
+}
+.sec-type-card.on {
+  border-color: var(--hover);
+  background: var(--surface-active);
+}
+
+.sec-type-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--r8);
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text1);
+  flex-shrink: 0;
+  transition: background .18s, border-color .18s, color .18s;
+}
+.sec-type-card.on .sec-type-icon {
+  background: var(--surface-active);
+  border-color: var(--border2);
+  color: var(--hover);
+}
+
+.sec-type-body { flex: 1; min-width: 0; }
+.sec-type-title { font-size: var(--fs-13); font-weight: 700; color: var(--text0); margin-bottom: 2px; line-height: 1.2; }
+.sec-type-desc  { font-size: var(--fs-11); color: var(--text2); line-height: 1.4; }
+
+/* Override absolute positioning from .cc-check base so it flows as a flex item */
+.sec-type-card .cc-check { position: static; flex-shrink: 0; }
+
+.sec-type-card.on .cc-check {
+  background: var(--accent);
+  border-color: transparent;
+}
+.sec-type-card.on .cc-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sec-type-form { animation: sec-type-in .18s ease forwards; }
+
+@media (max-width: 600px) {
+  .sec-type-grid { grid-template-columns: 1fr; }
+}
+
+/* Badges under a choice card */
+.ld-badges { display: flex; flex-wrap: wrap; gap: var(--sp4); justify-content: center; margin-top: var(--sp8); }
+
+/* Price, deposit, trade in → amount to borrow (PF-6: the amount reads as a result) */
+.ld-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--sp10); margin: var(--sp12) 0 0; }
+.ld-sum-tile { margin: 0; padding: var(--sp12); border: 1px solid var(--border); border-radius: var(--r12); background: var(--surface-inner); text-align: center; min-width: 0; }
+.ld-sum-tile dt { font-size: var(--fs-11); font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--text-small); margin-bottom: var(--sp4); }
+.ld-sum-tile dd { margin: 0; font-size: var(--fs-16); font-weight: 700; color: var(--text0); overflow-wrap: anywhere; }
+.ld-sum-result { border-color: var(--accent); background: var(--surface-accent); }
+.ld-sum-result dd { font-family: var(--font-display); font-size: var(--fs-24); font-weight: 800; letter-spacing: -.4px; }
+.ld-sum-result small { display: block; margin-top: var(--sp4); font-family: var(--font-body); font-size: var(--fs-11); font-weight: 600; letter-spacing: 0; color: var(--text-small); }

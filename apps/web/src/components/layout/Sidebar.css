@@ -1,0 +1,368 @@
+/* ═══ Sidebar: desktop rail (.sidebar-rail) and phone drawer (.sidebar-drawer on the shared Sheet) ═══ */
+
+/* Rail: fixed, full height. Brand, progress and trust strip stay put; only the step list scrolls,
+   so the progress card never overlaps the list (PF-13). */
+.sidebar-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-rail);
+  width: var(--sidebar-w);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-rail);
+  backdrop-filter: blur(24px);
+  border-right: 1px solid var(--border);
+  box-shadow: 2px 0 18px rgba(10,15,44,.04);
+}
+
+@media (max-width: 900px) {
+  .sidebar-rail { display: none; }
+}
+
+/* Drawer: the Sheet panel is the surface; its body lays the content out as a column */
+.sidebar-drawer .sheet-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* ─── Brand ────────────────────────────────────────────────── */
+.sidebar-brand {
+  flex-shrink: 0;
+  padding: var(--sp24) var(--sp24) var(--sp18);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Logo with the brand guide's clear space around it */
+.brand-logo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp12);
+  padding: var(--logo-clear) 0 var(--sp4) var(--sp4);
+}
+
+.brand-tag {
+  margin: var(--sp10) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  letter-spacing: -.1px;
+  line-height: 1.4;
+  color: var(--text1);
+}
+
+.brand-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp6) var(--sp10);
+  margin-top: var(--sp10);
+}
+
+.brand-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 2px var(--sp8);
+  border-radius: var(--r-pill);
+  background: var(--surface-accent);
+  border: 1px solid var(--border2);
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.brand-ai-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.brand-flow {
+  font-size: var(--fs-12);
+  color: var(--text-small);
+  line-height: 1.5;
+}
+
+.sidebar-close { margin: 0 calc(var(--sp8) * -1) 0 0; }
+
+/* ─── Progress card ────────────────────────────────────────── */
+.sidebar-progress {
+  flex-shrink: 0;
+  padding: var(--sp18) var(--sp24);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-accent);
+}
+
+.sp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp10);
+}
+
+.sp-eyebrow {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--text-small);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+}
+
+.sp-pct {
+  padding: 1px var(--sp8);
+  border-radius: var(--r-pill);
+  background: var(--surface-card);
+  border: 1px solid var(--border2);
+  font-size: var(--fs-11);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.sp-counter { margin-bottom: var(--sp12); }
+
+.sp-counter-main {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+}
+
+.sp-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-32);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1;
+  color: var(--text0);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-sep {
+  font-size: var(--fs-16);
+  font-weight: 300;
+  color: var(--text2);
+}
+
+.sp-total {
+  font-family: var(--font-display);
+  font-size: var(--fs-18);
+  font-weight: 600;
+  color: var(--text-small);
+}
+
+.sp-unit {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-12);
+  color: var(--text-small);
+  font-weight: 500;
+}
+
+.sp-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.sp-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accentg-h);
+  transition: width .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ─── Step list (the only part that scrolls) ───────────────── */
+.nav-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--sp14) 0 var(--sp20);
+}
+
+.nav-group { margin-top: var(--sp24); }
+.nav-group:first-child { margin-top: 0; }
+
+.nav-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp8);
+  padding: 0 var(--sp16) var(--sp10);
+}
+
+.nav-group-label-text {
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text-small);
+  white-space: nowrap;
+}
+
+.nav-group-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+}
+
+.nav-group-flow {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Step ─────────────────────────────────────────────────── */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: calc(100% - 10px);
+  min-height: var(--tap-min);
+  margin: 0 5px;
+  padding: var(--sp10) var(--sp14) var(--sp10) var(--sp16);
+  border: 1px solid transparent;
+  border-radius: var(--r8);
+  background: transparent;
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.nav-item:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+
+.nav-item.completed { background: rgba(124,58,237,.04); border-color: rgba(124,58,237,.10); }
+
+.nav-item.active {
+  background: var(--surface-accent);
+  border-color: rgba(124,58,237,.22);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.nav-item:disabled { cursor: not-allowed; }
+
+.nav-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+}
+
+.nav-ind {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border2);
+  background: var(--surface-card);
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--text1);
+}
+
+.nav-item.active .nav-ind,
+.nav-item.completed .nav-ind {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav-item.active .nav-ind { box-shadow: 0 0 0 4px rgba(124,58,237,.14); }
+.nav-item.locked .nav-ind { border-color: var(--border); color: var(--text2); }
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text1);
+}
+
+.nav-item.active .nav-label,
+.nav-item.completed .nav-label { color: var(--accent); font-weight: 700; }
+.nav-item.locked .nav-label { color: var(--text2); }
+
+.nav-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.nav-item.active .nav-dot { opacity: 1; }
+
+/* Connector between steps: indicator centre = 5 + 16 + 11 = 32px, line 2px → margin 31px */
+.nav-seg {
+  flex-shrink: 0;
+  width: 2px;
+  height: 13px;
+  margin-left: 31px;
+  border-radius: 1px;
+  background: var(--border2);
+}
+
+.nav-seg.seg-done,
+.nav-seg.seg-active { background: linear-gradient(180deg, rgba(124,58,237,.55), rgba(168,85,247,.25)); }
+
+/* ─── Trust strip ──────────────────────────────────────────── */
+.sidebar-trust {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp8);
+  padding: var(--sp16) var(--sp24) var(--sp20);
+  border-top: 1px solid var(--border);
+}
+
+/* Business details at the foot of the phone navigation drawer */
+.sidebar-footer {
+  flex-shrink: 0;
+  padding: var(--sp10) var(--sp24) calc(var(--sp16) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border);
+  background: var(--surface-inner);
+}
+
+.sidebar-trust .trust-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--fs-12);
+  color: var(--text-small);
+  line-height: 1.5;
+}
+
+.sidebar-trust .trust-icon { flex-shrink: 0; display: inline-flex; color: var(--accent); }
+
+/* Short screens: give the step list the room */
+@media (max-height: 760px) {
+  .sidebar-trust { display: none; }
+  .sp-counter { display: none; }
+}
+
+/* The drawer carries the business details: the trust strip and big counter make way on phones */
+.sidebar-drawer .sidebar-trust,
+.sidebar-drawer .sp-counter { display: none; }

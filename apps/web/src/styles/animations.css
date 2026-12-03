@@ -1,0 +1,62 @@
+/* ─── KEYFRAMES ───────────────────────────────────────────── */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(124,58,237, 0.25); }
+  50%       { box-shadow: 0 0 20px rgba(124,58,237, 0.5); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ─── UTILITY CLASSES ─────────────────────────────────────── */
+
+.screen-enter {
+  /* No fill mode: once the animation ends the element has no transform, so position: fixed
+     descendants are not trapped inside it (overlays still portal to <body>). */
+  animation: fadeUp .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter,
+  .pulse-glow,
+  .rego-spinner { animation: none; }
+}
+
+.rego-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--hover);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}

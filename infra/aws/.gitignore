@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# Real settings stay on the operator's machine; only the .example files are committed.
+*.tfvars
+backend.hcl
+# Provider lock files: create them with a first `tofu init` against the public registry and commit them
+# (then delete this rule). The ones in this workspace came from an offline mirror.
+.terraform.lock.hcl

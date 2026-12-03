@@ -1,0 +1,2 @@
+# Copy to backend.hcl (not committed) with your account id.
+bucket = "lumio-terraform-123456789012"

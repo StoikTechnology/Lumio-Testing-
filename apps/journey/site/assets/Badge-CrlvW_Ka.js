@@ -1,0 +1,1 @@
+import{s as e}from"./shield-check-BdBqE7n9.js";var t=e();function n({children:e,variant:n=`blue`,style:r}){return(0,t.jsx)(`span`,{className:`badge badge-${n}`,style:r,children:e})}function r({children:e,variant:n}){return(0,t.jsx)(`div`,{className:`svc-pill ${n}`,children:e})}export{r as n,n as t};

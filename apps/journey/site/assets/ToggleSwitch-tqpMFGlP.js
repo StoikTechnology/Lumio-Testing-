@@ -1,0 +1,1 @@
+import{s as e}from"./shield-check-BdBqE7n9.js";import{c as t}from"./Button-BQk14aoZ.js";var n=e();function r({on:e=!1,onToggle:r,label:i,id:a,disabled:o}){return(0,n.jsx)(`button`,{type:`button`,id:a,role:`switch`,"aria-checked":e,"aria-label":i,disabled:o,className:t(`sw`,e&&`on`),onClick:r})}export{r as t};

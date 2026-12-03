@@ -1,0 +1,200 @@
+/* ═══ Button (components/common/Button.tsx) ═══════════════════════════════
+   Variants: primary · secondary · ghost · danger-ghost · link
+   Sizes:    sm 36px · md 46px · lg 52px. Radius --r12. Icons are lucide components. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp8);
+  height: var(--control-h);
+  padding: 0 var(--sp24);
+  border: 1px solid transparent;
+  border-radius: var(--r12);
+  font-family: var(--font-body);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.1px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.btn-ico { flex: none; transition: transform .2s ease; }
+.btn-block { display: flex; width: 100%; }
+.btn-loading { cursor: progress; }
+.btn-spin { flex: none; animation: spin .8s linear infinite; }
+
+/* Sizes */
+.btn-sm { height: var(--control-h-sm); padding: 0 var(--sp14); font-size: var(--fs-13); gap: var(--sp6); }
+.btn-md { height: var(--control-h); }
+.btn-lg { height: var(--control-h-lg); padding: 0 var(--sp28); font-size: var(--fs-16); }
+
+/* primary: solid Lumio Purple ("Get Started" in the brand guide), a touch deeper on hover */
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(10,15,44,.08), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.btn-primary:hover:not(:disabled) { background: var(--deep); box-shadow: var(--shadow-accent); }
+.btn-primary:active:not(:disabled) { background: var(--deep-press); }
+.btn-primary:hover:not(:disabled) .btn-ico-r { transform: translateX(3px); }
+
+/* secondary: purple outline */
+.btn-secondary {
+  background: var(--surface-card);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-secondary:hover:not(:disabled) { color: var(--deep); border-color: var(--deep); background: var(--surface-active); }
+
+/* ghost: quiet glass with a border (BtnRow Back) */
+.btn-ghost {
+  background: var(--surface-input);
+  color: var(--text1);
+  border-color: var(--border2);
+  font-weight: 500;
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--text0); background: var(--surface-hover); }
+.btn-ghost:hover:not(:disabled) .btn-ico-l { transform: translateX(-3px); }
+
+/* danger-ghost: destructive actions (remove, disconnect) */
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--red-text);
+  border-color: var(--redborder);
+}
+.btn-danger-ghost:hover:not(:disabled) { background: var(--redbg); border-color: var(--red); }
+
+/* link: inline text action with a 44px tap target */
+.btn-link {
+  height: auto;
+  min-height: var(--tap-min);
+  padding: 0 var(--sp4);
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.btn-link.btn-sm { min-height: var(--tap-min); padding: 0 var(--sp4); }
+.btn-link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-ico { transition: none; }
+  .btn-spin { animation-duration: 2s; }
+}
+
+/* ─── Floating action bar (BtnRow) ───────────────────────────── */
+.btn-row-float {
+  position: fixed;
+  bottom: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  z-index: var(--z-bar);
+  padding: var(--sp12) var(--content-px) calc(var(--sp12) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-bar);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(10,15,44,.06);
+}
+
+@media (min-width: 1280px) {
+  .btn-row-float.with-rail { right: var(--anika-w, 352px); }
+  .btn-row-float.with-console { right: var(--console-w); }
+}
+
+@media (max-width: 900px) {
+  .btn-row-float { left: 0; padding-left: var(--sp16); padding-right: var(--sp16); }
+}
+
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp10);
+  flex-wrap: wrap;
+}
+
+/* "Before you continue" list after a blocked Continue */
+.btn-missing {
+  margin-bottom: var(--sp10);
+  padding: var(--sp8) var(--sp12);
+  border-radius: var(--r8);
+  background: var(--surface-sheet);
+  border: 1px solid var(--redborder);
+  color: var(--red-text);
+  font-size: var(--fs-13);
+  animation: btn-shake .35s ease;
+}
+
+.btn-missing-head { display: flex; align-items: center; gap: var(--sp8); }
+.btn-missing-head svg { flex: none; }
+.btn-missing-lbl { font-weight: 700; }
+
+.btn-missing-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp4);
+  min-height: var(--tap-min);
+  margin-block: calc(var(--sp10) * -1);
+  padding: 0 var(--sp4) 0 var(--sp12);
+  border: 0;
+  background: none;
+  color: var(--red-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-13);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-missing-items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp6);
+  margin-top: var(--sp8);
+}
+
+.btn-missing-items button {
+  min-height: 32px;
+  padding: var(--sp4) var(--sp10);
+  border: 1px solid var(--redborder);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--red-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.btn-missing-items button:hover { background: var(--redbg); }
+.btn-missing-more { align-self: center; font-weight: 600; }
+
+.btn-missing--phone .btn-missing-items {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  max-height: 40dvh;
+  overflow-y: auto;
+}
+
+.btn-missing--phone .btn-missing-items button { width: 100%; min-height: var(--tap-min); }
+
+@keyframes btn-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .btn-missing { animation: none; } }
+
+/* ─── Phone ──────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .btn-row-float { padding-top: var(--sp10); }
+  .btn-row .btn { flex: 1; padding: 0 var(--sp14); }
+}

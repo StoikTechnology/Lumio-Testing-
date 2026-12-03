@@ -1,0 +1,148 @@
+/* Create account (AM-1, AM-10): one header, one card, the global Continue bar. */
+.ca-screen { max-width: 640px; }
+
+.ca-card { display: flex; flex-direction: column; gap: var(--sp14); }
+.ca-card .fld { margin-bottom: 0; }
+
+/* Brand panel: the logo on the brand Light gradient, with its clear space */
+.ca-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp10) var(--sp20);
+  margin: calc(var(--sp8) * -1) calc(var(--sp8) * -1) var(--sp4);
+  padding: var(--sp16) var(--sp20);
+  border-radius: var(--r16);
+  background: var(--grad-light);
+  border: 1px solid var(--glass-border);
+}
+
+.ca-brand-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--text0);
+}
+
+.ca-card-title {
+  margin: 0;
+  font-size: var(--fs-16);
+  font-weight: 700;
+  color: var(--text0);
+}
+
+.ca-muted {
+  margin: 0;
+  font-size: var(--fs-14);
+  color: var(--text1);
+  line-height: 1.55;
+}
+
+.ca-change { align-self: flex-start; margin-top: calc(var(--sp10) * -1); }
+
+.ca-demo {
+  display: flex;
+  gap: var(--sp8);
+  align-items: flex-start;
+  padding: var(--sp10) var(--sp12);
+  border-radius: var(--r12);
+  border: 1px dashed var(--border2);
+  background: var(--surface-accent);
+  font-size: var(--fs-13);
+  color: var(--text1);
+  line-height: 1.5;
+}
+.ca-demo svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+.ca-demo strong { color: var(--text0); font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+
+.ca-codes { display: flex; flex-direction: column; gap: var(--sp16); }
+
+.ca-code {
+  border: 1px solid var(--border);
+  border-radius: var(--r16);
+  background: var(--surface-inner);
+  padding: var(--sp14) var(--sp16);
+  margin: 0;
+  min-width: 0;
+}
+
+.ca-code-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sp10);
+  padding: 0;
+  float: left;
+  width: 100%;
+  margin-bottom: var(--sp12);
+}
+.ca-code-legend + * { clear: both; }
+
+.ca-code-icon {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: var(--r8);
+  background: var(--surface-accent);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ca-code-label { display: block; font-size: var(--fs-14); font-weight: 700; color: var(--text0); }
+.ca-code-dest { display: block; font-size: var(--fs-12); color: var(--text-small); overflow-wrap: anywhere; }
+
+.ca-code-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp8); max-width: 360px; }
+
+.ca-code-box {
+  width: 100%;
+  height: var(--control-h-lg);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-24);
+  font-weight: 700;
+  color: var(--text0);
+  background: var(--surface-input);
+  border: 1px solid var(--border2);
+  border-radius: var(--r8);
+  font-variant-numeric: tabular-nums;
+}
+.ca-code-box:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); box-shadow: var(--focus-halo); }
+.ca-code-boxes--invalid .ca-code-box { border-color: var(--red); }
+
+.ca-resend { margin-top: var(--sp8); }
+
+.ca-done { display: flex; gap: var(--sp12); align-items: flex-start; }
+.ca-done-icon { color: var(--green); flex-shrink: 0; }
+.ca-done .ca-card-title { margin-bottom: var(--sp4); }
+
+.ca-error {
+  display: flex;
+  gap: var(--sp8);
+  align-items: flex-start;
+  padding: var(--sp10) var(--sp12);
+  border-radius: var(--r12);
+  border: 1px solid var(--redborder);
+  background: var(--redbg);
+  color: var(--red-text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ca-error svg { flex-shrink: 0; margin-top: 2px; }
+
+.ca-legal {
+  margin: var(--sp14) 0 0;
+  font-size: var(--fs-12);
+  color: var(--text-small);
+  line-height: 1.55;
+  max-width: 640px;
+}
+
+@media (max-width: 520px) {
+  .ca-code { padding: var(--sp12); }
+  .ca-code-boxes { gap: var(--sp6); }
+  .ca-code-box { font-size: var(--fs-18); height: var(--control-h); }
+}

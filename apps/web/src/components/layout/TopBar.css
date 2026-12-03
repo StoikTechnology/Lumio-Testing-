@@ -1,0 +1,117 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--topbar-h);
+  padding: 0 var(--content-px);
+  background: var(--surface-topbar);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.22);
+}
+
+.topbar-left    { display: flex; align-items: center; gap: var(--sp12); min-width: 0; flex: 1; }
+.topbar-step    { font-size: var(--fs-12); color: var(--text-small); font-weight: 500; white-space: nowrap; }
+.topbar-step-short { display: none; font-size: var(--fs-12); font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.topbar-divider { color: var(--border2); flex-shrink: 0; }
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--text0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-right { display: flex; align-items: center; gap: var(--sp8); flex-shrink: 0; }
+
+.save-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--green-text);
+  white-space: nowrap;
+}
+
+.save-indicator.save-syncing { color: var(--text-small); }
+.save-indicator.save-retrying { color: var(--yellow-text); }
+.save-indicator.save-error { color: var(--red-text); }
+
+/* ─── Avatar (only once the customer's initials exist) ─────── */
+.topbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accentg);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: var(--fs-12);
+  font-weight: 700;
+  box-shadow: var(--shadow-accent);
+}
+
+/* ─── Menu button (phone and tablet) ───────────────────────── */
+.topbar-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 5px;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r8);
+  background: var(--surface-input);
+  cursor: pointer;
+}
+
+.topbar-hamburger:hover { border-color: var(--border2); }
+
+/* Logo: phone and tablet only (the desktop rail carries it) */
+.topbar-logo { display: none; }
+
+.topbar-hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text1);
+}
+
+.topbar-hamburger:hover span { background: var(--text0); }
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .topbar { padding: 0 var(--sp28); }
+}
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 var(--sp20); }
+  .topbar-hamburger { display: flex; }
+  .topbar-logo { display: block; margin: 0 var(--sp4); }
+  .save-indicator { display: none; }
+}
+
+/* Phone: "3/12" instead of "Step 3 of 12" (PF-14) */
+@media (max-width: 480px) {
+  .topbar { padding: 0 var(--sp14); }
+  .topbar-left { gap: var(--sp8); }
+  .topbar-step { display: none; }
+  .topbar-step-short { display: inline; margin-left: auto; }
+  /* The screen header names the step on a phone: the logo takes the title's place */
+  .topbar-divider { display: none; }
+  .topbar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

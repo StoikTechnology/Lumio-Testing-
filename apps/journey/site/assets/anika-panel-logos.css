@@ -1,0 +1,97 @@
+.anika-logo-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.anika-logo-panel > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 124px;
+  padding: 16px 14px;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #d9d3e6;
+  border-radius: 14px;
+}
+
+.anika-logo-panel img {
+  width: 152px;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.anika-logo-panel small {
+  color: #30263f;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+}
+
+.al-recommendation-list {
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.al-recommendation-list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ded8eb;
+}
+
+.al-recommendation-list > li > img {
+  box-sizing: border-box;
+  width: 160px !important;
+  height: 76px !important;
+  max-width: 100%;
+  object-fit: contain;
+  background: #fff !important;
+  padding: 12px !important;
+  border: 1px solid #d9d3e6;
+  border-radius: 12px !important;
+}
+
+.lc-logo.lc-logo-real {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 144px !important;
+  height: 68px !important;
+  min-width: 120px;
+  background: #fff !important;
+  border: 1px solid #d9d3e6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lc-logo-img {
+  box-sizing: border-box;
+  object-fit: contain !important;
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+}
+
+@media (max-width: 480px) {
+  .anika-logo-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .anika-logo-panel > div { padding: 14px 10px; min-height: 116px; }
+  .anika-logo-panel img { width: 140px; height: 58px; }
+  .lc-logo.lc-logo-real { width: 116px !important; min-width: 100px; height: 60px !important; }
+}
+
+.anika-live-repayment{display:flex;flex-direction:column;gap:5px;background:var(--surface2,#f2eefb);border:1px solid var(--border2,#dad1ec);border-radius:12px;padding:13px;width:100%;box-sizing:border-box}.anika-live-repayment strong{font-size:20px;font-variant-numeric:tabular-nums}.anika-live-repayment small{line-height:1.5}.anika-repayment-frequency{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.anika-repayment-frequency select{font:inherit;color:var(--text,#241747);background:var(--surface,#fff);border:1px solid var(--border2,#d9d3e6);border-radius:8px;padding:8px}

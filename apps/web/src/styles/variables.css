@@ -1,0 +1,226 @@
+/* ═══════════════════════════════════════════════════════════════
+   LUMIO FINANCE: DESIGN TOKENS
+   Lumio Finance brand guide v1.0 (docs/brand/README.md): one light theme,
+   Off White with a pale lilac wash under frosted white glass.
+   This is the only file where literal colours are allowed
+   (stylelint: color-no-hex outside this file). See AGENTS.md.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── BRAND PALETTE (Lumio Finance brand guide v1.0, docs/brand) ─── */
+  --brand-purple: #7C3AED;   /* Lumio Purple: CTAs, selection, links, focus */
+  --brand-blue: #2563FF;     /* Electric Blue: secondary accent */
+  --brand-violet: #A855F7;   /* Violet: highlights and gradients only (3.96:1 on white, never text) */
+  --brand-magenta: #EC4899;  /* Magenta: gradient glow only (never text) */
+  --midnight: #0A0F2C;
+  --slate: #1E293B;
+  --cool-grey: #64748B;      /* icons and large text; small text uses --text2 / --text-small */
+  --light-grey: #E2E8F0;
+  --off-white: #F8FAFC;
+
+  /* ─── PAGE ────────────────────────────────────────────────── */
+  /* Brand "Background" gradient: Off White with a very pale lilac, ice and blush wash */
+  --bg0:
+          radial-gradient(circle at 8% 6%, rgba(168,85,247,.14), transparent 32%),
+          radial-gradient(circle at 94% 4%, rgba(37,99,255,.09), transparent 36%),
+          radial-gradient(circle at 78% 100%, rgba(236,72,153,.05), transparent 40%),
+          linear-gradient(160deg, #FAF8FF 0%, #F8FAFC 48%, #FFFFFF 100%);
+  --bg1: #F5F3FF;            /* solid pale lilac: page fallback, opaque bars */
+  --bg2: rgba(255,255,255,.68);
+  --bg3: rgba(255,255,255,.56);
+  --bg4: rgba(255,255,255,.82);
+  --page-solid: #F8FAFC;     /* html background under the wash (Off White) */
+  --white: #FFFFFF;
+  --on-accent: #FFFFFF;      /* text and icons on --accent / --accentg */
+
+  /* ─── BRAND ROLES ─────────────────────────────────────────── */
+  --accent: var(--brand-purple);
+  --accent2: var(--brand-violet);   /* decorative borders, dots, highlights */
+  --accent-soft: #C4B5FD;
+  --hover: var(--brand-purple);     /* legacy alias of --accent */
+  --deep: #6D28D9;                  /* primary hover (a touch deeper), links on tints */
+  --deep-press: #5B21B6;            /* primary pressed */
+  --cta: var(--accent);             /* legacy alias of --accent (a colour, not a gradient) */
+
+  /* ─── GRADIENTS (brand guide section 08) ──────────────────── */
+  --grad-primary: linear-gradient(135deg, #7C3AED 0%, #A855F7 62%, #EC4899 100%);   /* Primary: purple to violet and magenta glow (decorative) */
+  --grad-secondary: linear-gradient(135deg, #2563FF 0%, #7C3AED 100%);              /* Secondary: electric blue to purple */
+  --grad-light: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 52%, #E0F2FE 100%);     /* Light: soft lilac, pink, ice */
+  --grad-background: linear-gradient(160deg, #F5F3FF 0%, #FAF8FF 45%, #FFFFFF 100%); /* Background: very pale lilac to white */
+  --grad-tile: linear-gradient(145deg, rgba(237,233,254,.95) 0%, rgba(252,231,243,.7) 55%, rgba(224,242,254,.8) 100%); /* icon tiles (Light gradient, softened) */
+  /* Fills behind white text: blue to purple (every stop ≥ 4.8:1 with white) */
+  --accentg: linear-gradient(135deg, #2563FF 0%, #7C3AED 58%, #6D28D9 100%);
+  --accentg-h: linear-gradient(90deg, #7C3AED 0%, #A855F7 70%, #EC4899 100%);       /* progress fills (Primary gradient) */
+  --accentg-deep: linear-gradient(135deg, #0A0F2C 0%, #312E81 60%, #6D28D9 100%);   /* Midnight hero */
+  --title-grad: linear-gradient(100deg, #6D28D9 0%, #7C3AED 45%, #2563FF 100%);     /* gradient word in titles (≥ 4.8:1) */
+
+  /* ─── SURFACES ────────────────────────────────────────────── */
+  --surface-card: rgba(255,255,255,.66);
+  --surface-input: rgba(255,255,255,.62);
+  --surface-inner: rgba(255,255,255,.5);
+  --surface-hover: rgba(124,58,237,.05);
+  --surface-active: rgba(124,58,237,.10);
+  --surface-nav: rgba(255,255,255,.42);
+  --surface-topbar: transparent;
+  --surface-rail: rgba(255,255,255,.8);      /* desktop sidebar */
+  --surface-accent: rgba(124,58,237,.07);
+  --surface-overlay: rgba(10,15,44,.18);
+  /* Overlays (Sheet, Modal, date picker, nav drawer): opaque enough that the page never shows through */
+  --surface-sheet: rgba(255,255,255,.97);
+  --surface-bar: rgba(250,248,255,.97);      /* floating BtnRow */
+  --scrim: rgba(10,15,44,.45);
+  --glass-blur: blur(24px) saturate(160%);
+
+  /* ─── TEXT (brand neutrals) ───────────────────────────────── */
+  --text0: var(--midnight);  /* primary: Midnight */
+  --text1: #334155;          /* body: Slate, one step lighter for long copy (11:1 on Off White) */
+  --text2: #556275;          /* labels: Cool Grey deepened so it stays ≥ 4.5:1 on lilac tints */
+  --text-small: #475569;     /* text under 13px on glass and tints */
+  --text-placeholder: var(--cool-grey);
+
+  /* ─── BORDERS ─────────────────────────────────────────────── */
+  --border: rgba(30,41,59,.09);              /* Light Grey on glass (≈ #E2E8F0 on white) */
+  --border2: rgba(124,58,237,.26);           /* interactive outlines: purple */
+  --glass-border: rgba(255,255,255,.7);
+
+  /* ─── STATUS ──────────────────────────────────────────────── */
+  /* --green / --yellow / --red are for icons, fills and borders. Text uses the *-text tokens (≥ 4.5:1). */
+  --green: #059669;
+  --green-text: #047857;
+  --greenbg: rgba(5,150,105,.10);
+  --greenborder: rgba(5,150,105,.28);
+  --yellow: #D97706;
+  --yellow-text: #B45309;
+  --yellowbg: rgba(245,158,11,.10);
+  --yellowborder: rgba(245,158,11,.22);
+  --red: #F43F5E;
+  --red-text: #BE123C;
+  --redbg: rgba(244,63,94,.10);
+  --redborder: rgba(244,63,94,.26);
+  --blue: var(--brand-blue);
+  --bluebg: rgba(37,99,255,.08);
+
+  /* ─── SHADOWS ─────────────────────────────────────────────── */
+  --card-shadow:
+          0 16px 40px rgba(10,15,44,.06),
+          0 1px 2px rgba(10,15,44,.04),
+          inset 0 1px 0 rgba(255,255,255,.75);
+  --card-shadow-hover:
+          0 20px 52px rgba(10,15,44,.10),
+          0 1px 2px rgba(10,15,44,.05),
+          inset 0 1px 0 rgba(255,255,255,.85);
+  --glow-clr: rgba(124,58,237,.18);
+  --glow-sm: 0 2px 8px rgba(10,15,44,.10);
+  --glow-md: 0 6px 18px rgba(10,15,44,.14);
+  --glow-lg: 0 10px 32px rgba(10,15,44,.18);
+  --glow-brand: 0 8px 24px rgba(124,58,237,.22), 0 2px 6px rgba(37,99,255,.12);  /* brand glow (Anika button, logo tile) */
+  --shadow-accent: 0 6px 18px rgba(124,58,237,.30);   /* primary button hover, selected chips */
+  --shadow-sheet: 0 -12px 40px rgba(10,15,44,.18);
+  --shadow-modal: 0 24px 64px rgba(10,15,44,.24);
+
+  /* ─── FOCUS ───────────────────────────────────────────────── */
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+  --focus-halo: 0 0 0 3px rgba(124,58,237,.20);       /* inputs: halo plus border colour */
+  --error-halo: 0 0 0 3px rgba(244,63,94,.12);
+
+  /* ─── RADII ───────────────────────────────────────────────── */
+  --r6:  6px;
+  --r8:  8px;      /* inputs */
+  --r12: 12px;     /* buttons */
+  --r14: 14px;
+  --r16: 16px;
+  --r22: 22px;     /* cards */
+  --r24: 24px;
+  --r32: 32px;
+  --r-pill: 999px; /* chips, pills */
+
+  /* ─── TYPE (both self hosted) ─────────────────────────────── */
+  /* Sora: headings, display and headline figures. Inter: body, labels, forms. */
+  --font-display: 'Sora Variable', 'Sora', 'Inter Variable', system-ui, sans-serif;
+  --font-body:    'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono:    var(--font-body);
+  --font-ai:      var(--font-body);
+  /* Type scale: nothing below 11px. Labels 11, body 14, titles 28 (24 on phone). */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+
+  /* ─── CONTROL SIZES ───────────────────────────────────────── */
+  --control-h: 46px;     /* inputs, selects, md buttons */
+  --control-h-sm: 36px;
+  --control-h-lg: 52px;
+  --tap-min: 44px;       /* smallest tap target */
+
+  /* ─── Z-INDEX (use nothing else) ──────────────────────────── */
+  --z-above: 1;          /* local stacking inside a component */
+  --z-above-2: 2;
+  --z-rail: 40;          /* Anika Live rail, desktop sidebar, staff console */
+  --z-bar: 50;           /* topbar, floating BtnRow */
+  --z-fab: 60;           /* Anika button, FloatingScrollNav */
+  --z-drawer: 80;
+  --z-overlay: 90;       /* Sheet / Modal and their scrim */
+  --z-popover: 100;      /* date picker, autocomplete lists */
+  --z-toast: 110;
+
+  /* ─── LAYOUT ──────────────────────────────────────────────── */
+  --sidebar-w:  300px;
+  --topbar-h:   60px;
+  --content-px: 36px;
+  --content-py: 32px;
+  --content-pb: 60px;
+  --btnrow-h: 72px;      /* updated at runtime by BtnRow (height of the floating bar) */
+
+  /* ─── SPACING ─────────────────────────────────────────────── */
+  --sp4:  4px;
+  --sp6:  6px;
+  --sp8:  8px;
+  --sp10: 10px;
+  --sp12: 12px;
+  --sp14: 14px;
+  --sp16: 16px;
+  --sp18: 18px;
+  --sp20: 20px;
+  --sp24: 24px;
+  --sp28: 28px;
+  --sp32: 32px;
+  --sp36: 36px;
+
+  /* ─── LEGACY ALIASES (kept for existing CSS; prefer the tokens above) ── */
+  --lumio-page-bg: var(--bg0);
+  --lumio-glass-bg: rgba(255,255,255,.52);
+  --lumio-glass-bg-strong: rgba(255,255,255,.72);
+  --lumio-glass-border: var(--glass-border);
+  --lumio-glass-blur: blur(28px) saturate(190%);
+  --lumio-glass-shadow:
+          0 18px 45px rgba(10,15,44,.08),
+          inset 0 1px 0 rgba(255,255,255,.64);
+  --lumio-text-main: var(--text0);
+  --lumio-text-sub: var(--text1);
+  --lumio-text-muted: var(--text2);
+
+  /* ─── ASSESSMENT CONSOLE (staff view) ─────────────────────── */
+  --console-w: 500px;
+  --console-bg: rgba(250,251,253,.985);
+  --console-row: rgba(124,58,237,.035);
+  --console-live: rgba(124,58,237,.10);
+  --console-shadow: -18px 0 50px rgba(10,15,44,.12);
+
+  /* ─── LOGO (brand guide: minimum width 120px on web, app icon 64px) ── */
+  --logo-w: 148px;       /* sidebar and drawer */
+  --logo-w-sm: 120px;    /* phone top bar, portal, footer (the minimum) */
+  --logo-clear: 12px;    /* clear space around the logo */
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  :root {
+    --sidebar-w: 288px;
+    --content-px: 28px;
+  }
+}

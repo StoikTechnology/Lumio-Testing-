@@ -1,0 +1,1 @@
+.fn-pending{font-size:var(--fs-13);color:var(--text2);margin:0;line-height:1.55}.fn-tiles{margin-top:0}@media (width>=901px) and (width<=1279px){.fn-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (width<=600px){.fn-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

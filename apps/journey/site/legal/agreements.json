@@ -1,0 +1,51 @@
+{
+ "version": "2026-10",
+ "versionLabel": "October 2026",
+ "documents": [
+  {
+   "id": "privacy",
+   "title": "Privacy Statement and Consent",
+   "summary": "How we collect, use, share and protect your personal and credit information, and your consent to it.",
+   "agreement": "I have read the Privacy Statement and consent to Lumio Finance collecting, using and sharing my personal and credit information as it describes.",
+   "keyPoints": [
+    "We collect your personal, financial and credit information to find and arrange a loan for you.",
+    "We share it with lenders on our panel, credit reporting bodies and service providers that help us, such as identity checks and open banking.",
+    "We store your information securely and we don't sell it.",
+    "You can ask to see or correct your information, or complain to us or the OAIC."
+   ],
+   "url": "legal/lumio-privacy-statement-and-consent.pdf",
+   "version": "2026-10",
+   "versionLabel": "October 2026"
+  },
+  {
+   "id": "creditGuide",
+   "title": "Credit Guide",
+   "summary": "Who we are, our licence, the lenders we work with, the fees and commissions involved, and how to complain.",
+   "agreement": "I have received and read Lumio Finance's Credit Guide.",
+   "keyPoints": [
+    "We are a credit broker, Credit Representative 538734, working under our licensee's Australian Credit Licence.",
+    "We may charge a brokerage fee of $450 to $1,990. We'll tell you the exact amount before we arrange anything.",
+    "Lenders may pay us a commission. We'll tell you how much before your loan is arranged.",
+    "If you have a complaint, contact us first. You can then go to AFCA, a free and independent service."
+   ],
+   "url": "legal/lumio-credit-guide.pdf",
+   "version": "2026-10",
+   "versionLabel": "October 2026"
+  },
+  {
+   "id": "bestInterests",
+   "title": "Best Interests Duty",
+   "summary": "Our commitment to act in your best interests and put your interests first when we recommend a loan.",
+   "agreement": "I have read how Lumio Finance acts in my best interests, including how we choose lenders and how we are paid.",
+   "keyPoints": [
+    "We must act in your best interests when we recommend a loan, and put your interests ahead of ours.",
+    "We recommend loans based on your needs, not on the fees or commissions we receive.",
+    "We'll explain why we recommend a lender and keep a record of how we decided.",
+    "For home loans this is a legal duty. We apply the same standard to every loan we arrange."
+   ],
+   "url": "legal/lumio-best-interests-duty.pdf",
+   "version": "2026-10",
+   "versionLabel": "October 2026"
+  }
+ ]
+}

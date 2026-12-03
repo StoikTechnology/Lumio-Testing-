@@ -1,0 +1,596 @@
+/* ─── MASONRY COLUMNS ───────────────────────────────────────────
+ *  Two independent flex stacks. Each column grows on its own —
+ *  expanding a card in col 1 never shifts col 2's cards.
+ * ────────────────────────────────────────────────────────────── */
+.al-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;    /* columns anchor at the top, don't stretch */
+}
+
+.al-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ─── LEGACY GRID (AssetsScreen) ────────────────────────────── */
+.al-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+/* ─── CARD SHELL ────────────────────────────────────────────── */
+.al-card {
+  border-radius: var(--r16);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  /* height grows with content — never set an explicit height */
+  transition: border-color .22s, box-shadow .22s, transform .22s;
+}
+
+.al-card:not(.on):hover {
+  border-color: var(--border2);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.al-card.on {
+  border-color: var(--border2);
+  background: var(--surface-active);
+  box-shadow: inset 3px 0 0 var(--hover), var(--card-shadow);
+}
+
+/* ─── HEAD ──────────────────────────────────────────────────── */
+/*
+ * Fixed height keeps every collapsed card identical regardless of
+ * description length or metadata presence. The padding is included
+ * in the 74px via box-sizing: border-box, giving ~46px of content
+ * area — enough for a 34px icon beside a title + one-line desc.
+ * Overflow is clipped so no wrapping text can break the rhythm.
+ */
+.al-head {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 14px 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background .18s;
+  height: 74px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.al-head:hover { background: var(--surface-hover); }
+.al-head--static { cursor: default; }
+.al-head--static:hover { background: none; }
+.al-title, .al-desc, .al-meta { display: block; }
+
+/* Expanded state: release the height lock so meta text is visible */
+.al-card.on .al-head {
+  height: auto;
+  overflow: visible;
+}
+
+/* Horizontal: icon sits left of title+desc block */
+.al-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  flex: 1;
+  min-width: 0;
+}
+
+.al-head-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── ICON BOX ──────────────────────────────────────────────── */
+
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────────── */
+.al-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-14);
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: var(--text0);
+  line-height: 1.22;
+}
+.al-card.on .al-title { color: var(--text0); }
+
+.al-desc {
+  font-size: var(--fs-12);
+  color: var(--text2);
+  line-height: 1.4;
+  /* Single-line clamp — looks intentional, not accidentally clipped */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Full description visible when the card is open */
+.al-card.on .al-desc {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.al-meta {
+  font-size: var(--fs-11);
+  color: var(--hover);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.al-meta-linked {
+  color: var(--hover);
+  opacity: 0.85;
+}
+
+/* ─── HEAD ACTIONS (check + chevron) ────────────────────────── */
+.al-head-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.al-chevron {
+  color: var(--text2);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.18s;
+}
+.al-card.on .al-chevron {
+  transform: rotate(180deg);
+  color: var(--hover);
+}
+
+.al-check {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: var(--r6);
+  border: 1.5px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--surface-input);
+  overflow: hidden;
+  transition: background .2s, border-color .2s;
+}
+.al-check svg {
+  opacity: 0;
+  transform: scale(0.5);
+  color: var(--on-accent);
+  transition: opacity .15s ease, transform .2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.al-card.on .al-check {
+  background: var(--accent);
+  border-color: transparent;
+}
+.al-card.on .al-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── BODY (height animated by framer-motion, overflow hidden inline) */
+.al-body {
+  border-top: 1px solid var(--border);
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── ENTRY FORM ────────────────────────────────────────────── */
+.al-entry {
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r8);
+  padding: 12px;
+}
+
+.al-field label {
+  display: block;
+  font-size: var(--fs-11);
+  color: var(--text2);
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.al-field input,
+.al-field select {
+  width: 100%;
+  height: 36px;
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text0);
+  font-size: var(--fs-13);
+  padding: 0 10px;
+  outline: none;
+  font-family: var(--font-body);
+}
+.al-field input:focus,
+.al-field select:focus {
+  border-color: var(--hover);
+  box-shadow: 0 0 0 3px var(--surface-active);
+}
+.al-field input::placeholder { color: var(--text2); }
+
+.al-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* ─── CUSTOM PROPERTY TYPE SELECT ──────────────────────────── */
+.al-select-wrap {
+  position: relative;
+}
+
+.al-select-trigger {
+  width: 100%;
+  height: 36px;
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text0);
+  font-size: var(--fs-13);
+  padding: 0 10px;
+  outline: none;
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.al-select-trigger:not(.has-value) span {
+  color: var(--text2);
+}
+
+.al-select-trigger:hover,
+.al-select-trigger.open {
+  border-color: var(--hover);
+  box-shadow: 0 0 0 3px var(--surface-active);
+}
+
+.al-select-chevron {
+  flex-shrink: 0;
+  color: var(--text2);
+  transition: transform 0.2s ease, color 0.2s;
+}
+
+.al-select-trigger.open .al-select-chevron {
+  transform: rotate(180deg);
+  color: var(--hover);
+}
+
+.al-select-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  background: var(--surface-sheet);
+  border: 1px solid var(--border2);
+  border-radius: var(--r8);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--card-shadow-hover);
+  z-index: var(--z-popover);
+  padding: 4px;
+  overflow: hidden;
+}
+
+.al-select-option {
+  width: 100%;
+  height: 34px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  color: var(--text1);
+  font-size: var(--fs-13);
+  font-family: var(--font-body);
+  padding: 0 10px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background .14s, color .14s;
+}
+
+.al-select-option:hover {
+  background: var(--surface-hover);
+  color: var(--text0);
+}
+
+.al-select-option.selected {
+  color: var(--hover);
+  background: var(--surface-active);
+  font-weight: 600;
+}
+
+.al-select-option.disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.al-select-option-lock {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--text2);
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* ─── ADD ANOTHER ───────────────────────────────────────────── */
+.add-entry-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border2);
+  background: var(--surface-input);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    background   0.25s ease,
+    box-shadow   0.25s ease,
+    transform    0.22s ease;
+}
+
+/* top-left gradient shine, fades in on hover */
+.add-entry-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--surface-accent) 0%, transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.add-entry-btn:hover {
+  border-color: var(--hover);
+  background: var(--surface-hover);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-2px);
+}
+.add-entry-btn:hover::before { opacity: 1; }
+
+.add-entry-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+
+/* circular icon container */
+.add-entry-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: var(--surface-accent);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hover);
+  transition:
+    background   0.25s ease,
+    border-color 0.25s ease,
+    box-shadow   0.25s ease,
+    transform    0.25s ease;
+}
+.add-entry-btn:hover .add-entry-icon {
+  background: var(--surface-active);
+  border-color: var(--hover);
+  box-shadow: var(--glow-md);
+  transform: scale(1.08);
+}
+
+/* text block */
+.add-entry-text { flex: 1; min-width: 0; }
+
+.add-entry-label {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text1);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 0.22s ease;
+}
+.add-entry-btn:hover .add-entry-label { color: var(--hover); }
+
+.add-entry-sub {
+  font-size: var(--fs-11);
+  color: var(--text2);
+  margin-top: 2px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── REMOVE ENTRY ──────────────────────────────────────────── */
+.remove-entry-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--redborder);
+  background: var(--redbg);
+  color: var(--red-text);
+  opacity: 0.72;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .15s, color .15s, background .15s, opacity .15s;
+  flex-shrink: 0;
+}
+.remove-entry-btn:hover {
+  border-color: var(--red);
+  color: var(--red-text);
+  background: var(--redbg);
+  opacity: 1;
+}
+
+/* ─── BADGE ─────────────────────────────────────────────────── */
+.badge {
+  font-size: var(--fs-11);
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+}
+.badge-blue {
+  background: var(--surface-accent);
+  border: 1px solid var(--border2);
+  color: var(--hover);
+}
+
+/* ─── FINANCE TOGGLE (AssetsScreen) ────────────────────────── */
+.fin-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+.fin-toggle-lbl { font-size: var(--fs-12); color: var(--text1); }
+.fin-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.fin-note {
+  font-size: var(--fs-11);
+  color: var(--hover);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ─── LINKED ENTRY ──────────────────────────────────────────── */
+.al-entry-linked {
+  border-color: var(--border2);
+  background: var(--surface-accent);
+}
+
+.linked-entry-note {
+  font-size: var(--fs-11);
+  color: var(--text2);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ─── LINKED PILL ───────────────────────────────────────────── */
+.linked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-accent);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  color: var(--hover);
+  font-size: var(--fs-11);
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+/* ─── TOTALS STRIP ──────────────────────────────────────────── */
+.totals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.tot-box {
+  background: var(--surface-inner);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r16);
+  padding: 14px 16px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tot-box.hl     { background: var(--greenbg);   border-color: var(--greenborder); }
+.tot-box.red    { background: var(--redbg);     border-color: var(--redborder); }
+.tot-box.blue   { background: var(--surface-accent); border-color: var(--border2); }
+.tot-box.yellow { background: var(--yellowbg);  border-color: var(--yellowborder); }
+.tot-lbl {
+  font-size: var(--fs-11);
+  color: var(--text2);
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.tot-val { font-family: var(--font-display); font-size: var(--fs-18); font-weight: 800; }
+.tot-box.hl   .tot-val { color: var(--green-text); }
+.tot-box.red  .tot-val { color: var(--red-text); }
+.tot-box.blue .tot-val { color: var(--hover); }
+
+/* ─── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .al-cols    { grid-template-columns: 1fr; }
+  .al-grid    { grid-template-columns: 1fr; }
+  .totals-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .totals-row { grid-template-columns: 1fr; }
+}
+
+/* "I don't have any assets / debts" (PF-9) */
+.al-none { margin-top: var(--sp12); }
+.al-none .choice-card { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; text-align: left; gap: var(--sp4) var(--sp12); padding-right: var(--sp36); }
+.al-none .cc-desc { flex-basis: 100%; }
+
+/* Dollar fields (MoneyInput) at the compact item-card size */
+.al-field .money-input {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r6);
+  gap: var(--sp6);
+}
+.al-field .money-input-el {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--fs-13);
+}
+.al-field .money-input-el:focus { box-shadow: none; }

@@ -1,0 +1,107 @@
+{
+  "$comment": "Assessment constants shared by the Python engines (services/api/app/engine, the decision of record) and the web UI (apps/web/src/data/assessmentReference.ts). Changing a value here changes engine behaviour: re-run the API test suite (parity fixtures) and review.",
+  "matrixCategories": [
+    "Loan & product",
+    "Applicant",
+    "Employment & income",
+    "Credit & conduct",
+    "Serviceability",
+    "Security",
+    "Lender confirmation"
+  ],
+  "pricingControls": {
+    "brokerage": {
+      "min": 450,
+      "max": 1990,
+      "step": 10,
+      "default": 990
+    },
+    "rateFlex": {
+      "min": 0,
+      "max": 2.0,
+      "step": 0.05,
+      "default": 0
+    },
+    "flexBlockedGrades": [
+      "E"
+    ]
+  },
+  "comparisonBenchmark": {
+    "personal": {
+      "amount": 30000,
+      "months": 60
+    },
+    "car": {
+      "amount": 30000,
+      "months": 60
+    }
+  },
+  "businessHouse": {
+    "minDscr": 1.25,
+    "reviewDscr": 1.5,
+    "minAbnMonths": 12,
+    "establishedAbnMonths": 24,
+    "maxLeverage": 1.0
+  },
+  "businessAssetLabels": {
+    "property": "Commercial property",
+    "vehicles": "Vehicles",
+    "cash": "Cash in bank",
+    "debtors": "Money owed to the business",
+    "stock": "Stock",
+    "other": "Other assets",
+    "cashOnHand": "Cash on hand",
+    "receivables": "Accounts receivable",
+    "inventory": "Inventory",
+    "prepaid": "Prepaid expenses",
+    "shortInvestments": "Short term investments",
+    "land": "Land",
+    "buildings": "Buildings",
+    "furniture": "Office furniture",
+    "computers": "Computers and laptops",
+    "machinery": "Machinery and equipment",
+    "tools": "Tools",
+    "fixtures": "Fixtures and fittings",
+    "supplies": "Office supplies"
+  },
+  "businessLiabilityLabels": {
+    "equipment": "Equipment finance",
+    "overdraft": "Overdraft or line of credit",
+    "termloan": "Business term loan",
+    "unsecured": "Unsecured business loan",
+    "ato": "ATO payment plan",
+    "creditcard": "Business credit card debt",
+    "other": "Other debt",
+    "longBank": "Long term bank loans",
+    "mortgage": "Business mortgages",
+    "vehicle": "Vehicle finance",
+    "shortBank": "Short term bank loans",
+    "payables": "Accounts payable",
+    "gst": "GST payable",
+    "incomeTax": "Income tax payable",
+    "interest": "Interest payable",
+    "wages": "Wages payable"
+  },
+  "employmentLabels": {
+    "full-time": "Full time",
+    "part-time": "Part time",
+    "casual": "Casual",
+    "contract": "Contract",
+    "self-employed": "Self employed",
+    "not-employed": "Not employed",
+    "other": "Other"
+  },
+  "illustrativeRates": {
+    "$comment": "Illustrative headline rates (% p.a.) for the repayment estimate before any lender can be priced (app/services/estimates.py).",
+    "businessUnsecured": 14.95,
+    "asset": {
+      "new": 5.99,
+      "used": 6.99,
+      "demo": 6.29
+    },
+    "assetDefault": 5.99,
+    "personalSecured": 6.49,
+    "personalUnsecured": 8.49
+  },
+  "minApplicantAge": 18
+}

@@ -1,0 +1,97 @@
+.rego-row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.rego-loading {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface-input);
+  border: 1px solid var(--border);
+  border-radius: var(--r12);
+  font-size: var(--fs-13); color: var(--text1);
+  margin-bottom: 10px;
+}
+.rego-result {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r12);
+  overflow: hidden;
+}
+.rego-head {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.rego-plate {
+  background: var(--surface-inner);
+  border: 1px solid var(--border2);
+  border-radius: 6px; padding: 4px 12px;
+  font-size: var(--fs-13); font-weight: 800;
+  letter-spacing: 2px; font-family: var(--font-mono);
+  color: var(--hover);
+}
+.rego-fields {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; padding: 12px 16px;
+}
+.rf {
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px;
+}
+.rf-lbl {
+  font-size: var(--fs-11); color: var(--text2); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .4px; margin-bottom: 3px;
+}
+.rf-val { font-size: var(--fs-13); font-weight: 700; font-family: var(--font-mono); }
+
+.rego-odo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rego-odo-wrap .inp {
+  flex: 1;
+  min-width: 0;
+}
+.rego-odo-suffix {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .rego-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rego-row .rego-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .rego-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .rego-row { grid-template-columns: 1fr; }
+}
+
+.rego-tabs { display: inline-flex; gap: 4px; padding: 3px; margin-bottom: 12px; border-radius: 999px; background: var(--surface-inner); border: 1px solid var(--border); }
+.rego-tabs button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; border-radius: 999px; padding: 6px 14px; font-family: var(--font-body); font-size: var(--fs-13); font-weight: 700; color: var(--text1); cursor: pointer; }
+.rego-tabs button.on { background: var(--surface-card); color: var(--accent); box-shadow: var(--card-shadow); }
+.rego-row-vin { grid-template-columns: 1fr auto; }
+.rego-vin { font-family: var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase; }
+.rego-hint { display: flex; align-items: center; gap: 5px; font-size: var(--fs-11); color: var(--text2); margin-top: 6px; }
+.rego-error { display: flex; align-items: center; gap: 6px; font-size: var(--fs-12); color: var(--red-text); margin: 0 0 8px; }
+.rego-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.rego-link { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: var(--accent); font-family: var(--font-body); font-size: var(--fs-13); font-weight: 700; cursor: pointer; }
+@keyframes rego-spin { to { transform: rotate(360deg); } }
+.bz-spin { animation: rego-spin 1s linear infinite; }
+@media (max-width: 600px) { .rego-row-vin { grid-template-columns: 1fr; } }

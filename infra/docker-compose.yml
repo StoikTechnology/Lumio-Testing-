@@ -1,0 +1,104 @@
+# Lumio: the full local stack.
+#   PostgreSQL · Redis · migrations · core API · job worker · Anika LLM service (Claude) · customer web · staff web
+#
+#   cp infra/.env.example infra/.env        # add ANTHROPIC_API_KEY (optional: without it Anika runs rules-only)
+#   docker compose -f infra/docker-compose.yml --env-file infra/.env up --build
+#
+#   Customer journey   http://localhost:8080
+#   Staff build        http://localhost:8081   (assessment console; sign in with the dev staff token)
+#   API docs           http://localhost:8000/docs
+name: lumio
+
+x-api-env: &api-env
+  ENVIRONMENT: development
+  LOG_LEVEL: INFO
+  DATABASE_URL: postgresql+asyncpg://lumio:lumio@postgres:5432/lumio
+  REDIS_URL: redis://redis:6379/0
+  # Development key only. Production: inject from your secrets manager.
+  DATA_KEYS: ${DATA_KEYS:-k1:0000000000000000000000000000000000000000000000000000000000000001}
+  CORS_ORIGINS: http://localhost:8080,http://localhost:8081,http://localhost:5173
+  LLM_SERVICE_URL: http://llm:8090
+  LLM_SERVICE_TOKEN: ${LLM_SERVICE_TOKEN:-dev-llm-token}
+  STAFF_TOKENS: ${STAFF_TOKENS:-dev-staff-token:Dev Manager:manager}
+  PORTAL_BASE_URL: http://localhost:8080
+  STORAGE_BACKEND: local
+  STORAGE_DIR: /data/documents
+  BUREAU_PROVIDER: ${BUREAU_PROVIDER:-simulated}
+  # ABN Lookup GUID: the API verifies every ABN server-side. Blank = dev demo register only.
+  ABR_GUID: ${ABR_GUID:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: lumio, POSTGRES_PASSWORD: lumio, POSTGRES_DB: lumio }
+    ports: ["5432:5432"]
+    # init/ creates lumio_test + lumio_migr for `make test-api` (first start of a fresh volume only)
+    volumes: [pgdata:/var/lib/postgresql/data, ./postgres/init:/docker-entrypoint-initdb.d:ro]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U lumio"], interval: 5s, timeout: 3s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+
+  migrate:
+    build: { context: .., dockerfile: services/api/Dockerfile, target: server }
+    command: ["alembic", "upgrade", "head"]
+    environment: *api-env
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+
+  api:
+    build: { context: .., dockerfile: services/api/Dockerfile, target: server }
+    environment: *api-env
+    ports: ["8000:8000"]
+    volumes: [documents:/data/documents]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+      llm: { condition: service_started }
+
+  worker:
+    build: { context: .., dockerfile: services/api/Dockerfile, target: server }
+    command: ["python", "-m", "app.worker"]
+    environment: *api-env
+    volumes: [documents:/data/documents]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  llm:
+    build: { context: .., dockerfile: services/llm/Dockerfile, target: server }
+    environment:
+      ENVIRONMENT: development
+      SERVICE_TOKEN: ${LLM_SERVICE_TOKEN:-dev-llm-token}
+      REDIS_URL: redis://redis:6379/1
+      # anthropic = Claude (default). Without ANTHROPIC_API_KEY, development falls back to `none` (rules parser + templates).
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-5-5}
+      LLM_EXPLAIN_MODEL: ${LLM_EXPLAIN_MODEL:-claude-haiku-4-5-20251001}
+    ports: ["8090:8090"]
+    depends_on: { redis: { condition: service_healthy } }
+
+  # Customer journey: no staff console in the bundle.
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args: { VITE_LUMIO_API_URL: "http://localhost:8000", BUILD_MODE: customer }
+    ports: ["8080:8080"]
+    depends_on: [api]
+
+  # Staff build: journey + assessment console (brokers and managers).
+  staff:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args: { VITE_LUMIO_API_URL: "http://localhost:8000", BUILD_MODE: production }
+    ports: ["8081:8080"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  documents:

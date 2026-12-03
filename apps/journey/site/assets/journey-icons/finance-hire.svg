@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#faf3ff"/><stop offset="1" stop-color="#e4d3fb"/></linearGradient>
+<linearGradient id="purple" x2=".8" y2="1"><stop stop-color="#c49fff"/><stop offset=".55" stop-color="#9063ed"/><stop offset="1" stop-color="#6740c4"/></linearGradient>
+<linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffaff"/><stop offset="1" stop-color="#ddc9ff"/></linearGradient>
+<linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff3b3"/><stop offset="1" stop-color="#e9a145"/></linearGradient>
+<linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#cbffe9"/><stop offset="1" stop-color="#6cc9a9"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="15" fill="url(#bg)"/>
+<ellipse cx="32" cy="51" rx="23" ry="5" fill="#614293" opacity=".15"/>
+<path d="M9 42h15v10H9zm15-10h15v20H24zm15-11h15v31H39z" fill="url(#purple)"/><path d="m20 28 17-13m-9 0h9v9" fill="none" stroke="#4a987d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

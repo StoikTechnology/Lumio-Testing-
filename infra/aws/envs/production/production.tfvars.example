@@ -1,0 +1,22 @@
+# Copy to production.tfvars. Secrets go in the operator secret (scripts/init-secrets.sh), never here.
+domain              = "lumio.finance"
+route53_zone_id     = "Z0123456789ABCDEFGHIJ"
+staff_allowed_cidrs = ["203.0.113.10/32"]
+alarm_email         = "alerts@lumio.finance"
+images = {
+  api  = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-api-lambda@sha256:…"
+  jobs = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-jobs-lambda@sha256:…"
+  llm  = "123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/lumio-llm-lambda@sha256:…"
+}
+app_settings = {
+  BUREAU_PROVIDER     = "equifax"
+  BANK_PROVIDER       = "openbanking"
+  IDENTITY_PROVIDER   = "origoid"
+  ORIGOID_API_URL     = "https://api.origoid.com"
+  COLLATERAL_PROVIDER = "live"
+}
+aurora_min_acu           = 0.5
+aurora_max_acu           = 16
+nat_gateways             = 3
+api_reserved_concurrency = 100
+log_retention_days       = 400

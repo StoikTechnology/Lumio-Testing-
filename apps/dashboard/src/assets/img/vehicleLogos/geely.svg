@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 88" role="img" aria-labelledby="title">
+  <title id="title">Geely</title>
+  <path d="M22 18h48v52H22z" rx="8" fill="#1468b3"/>
+  <path d="M29 25h34v38H29z" fill="#fff"/>
+  <path d="M34 31h24v5H34zm0 10h24v5H34zm0 10h24v5H34z" fill="#1468b3"/>
+  <text x="84" y="55" fill="#153d69" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="1">GEELY</text>
+</svg>

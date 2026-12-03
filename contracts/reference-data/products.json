@@ -1,0 +1,207 @@
+{
+  "catalog": {
+    "personal": [
+      {
+        "id": "personal",
+        "kind": "personal",
+        "icon": "CreditCard",
+        "title": "Personal loan",
+        "noun": "loan",
+        "matrixProduct": "personal",
+        "desc": "Borrow a fixed amount for debt consolidation, travel, medical costs, renovations, education and more. Secured or unsecured.",
+        "features": [
+          "Secured or unsecured",
+          "Fixed repayments",
+          "Debt consolidation"
+        ]
+      },
+      {
+        "id": "car",
+        "kind": "asset",
+        "icon": "Car",
+        "title": "Car loan",
+        "noun": "vehicle",
+        "matrixProduct": "car",
+        "desc": "New, demo or used cars from a dealer or private seller. The car secures the loan.",
+        "features": [
+          "New, demo or used",
+          "Dealer or private sale",
+          "Optional balloon payment"
+        ]
+      },
+      {
+        "id": "caravan",
+        "kind": "asset",
+        "icon": "Caravan",
+        "title": "Caravan or camper",
+        "noun": "caravan",
+        "matrixProduct": "caravan",
+        "desc": "Caravans, campers and pop tops for touring. The caravan secures the loan.",
+        "features": [
+          "New or used",
+          "Dealer or private sale",
+          "Longer terms"
+        ]
+      },
+      {
+        "id": "motorbike",
+        "kind": "asset",
+        "icon": "Bike",
+        "title": "Motorcycle",
+        "noun": "motorcycle",
+        "matrixProduct": "motorbike",
+        "desc": "Road, touring, adventure and off road bikes. The motorcycle secures the loan.",
+        "features": [
+          "New or used",
+          "Dealer or private sale",
+          "Quick assessment"
+        ]
+      },
+      {
+        "id": "motorhome",
+        "kind": "asset",
+        "icon": "Bus",
+        "title": "Motorhome",
+        "noun": "motorhome",
+        "matrixProduct": "caravan",
+        "desc": "Motorhomes and campervans. Lenders assess these under their caravan and recreational vehicle rules.",
+        "features": [
+          "New or used",
+          "Dealer or private sale",
+          "Assessed as a recreational vehicle"
+        ]
+      },
+      {
+        "id": "novated",
+        "kind": "novated",
+        "icon": "Car",
+        "title": "Novated Leasing",
+        "noun": "vehicle",
+        "matrixProduct": null,
+        "desc": "Salary package a car through a lease arranged with your employer and finance provider.",
+        "features": [
+          "Employer participation",
+          "Quote-based pricing",
+          "Optional running cost budget"
+        ]
+      }
+    ],
+    "business": [
+      {
+        "id": "bizvehicle",
+        "kind": "commercial-asset",
+        "icon": "Truck",
+        "title": "Business vehicle",
+        "noun": "vehicle",
+        "matrixProduct": "commercial",
+        "desc": "Cars, utes, vans and light trucks used more than 50% for business. Available as a chattel mortgage or commercial loan.",
+        "features": [
+          "For ABN holders",
+          "GST claimable",
+          "Optional balloon payment"
+        ]
+      },
+      {
+        "id": "equipment",
+        "kind": "commercial-asset",
+        "icon": "Forklift",
+        "title": "Equipment finance",
+        "noun": "equipment",
+        "matrixProduct": "equipment",
+        "desc": "Earthmoving, agricultural, medical, manufacturing and IT equipment, plus business fit outs.",
+        "features": [
+          "Primary, secondary and tertiary equipment",
+          "GST claimable",
+          "Terms up to 7 years"
+        ]
+      },
+      {
+        "id": "bizunsecured",
+        "kind": "commercial-unsecured",
+        "icon": "Briefcase",
+        "title": "Unsecured business loan",
+        "noun": "loan",
+        "matrixProduct": null,
+        "desc": "Working capital, cash flow, stock, expansion or ATO debt. No asset security needed.",
+        "features": [
+          "No asset security",
+          "Director guarantee",
+          "Fast funding"
+        ]
+      }
+    ]
+  },
+  "businessPurposes": [
+    {
+      "id": "workingcapital",
+      "icon": "Wallet",
+      "title": "Working capital",
+      "hint": "Everyday running costs"
+    },
+    {
+      "id": "cashflow",
+      "icon": "TrendingUp",
+      "title": "Cash flow gap",
+      "hint": "Cover customers who pay slowly"
+    },
+    {
+      "id": "stock",
+      "icon": "Package",
+      "title": "Stock and inventory",
+      "hint": "Seasonal or bulk buys"
+    },
+    {
+      "id": "expansion",
+      "icon": "Building2",
+      "title": "Expansion",
+      "hint": "New site, new staff or growth"
+    },
+    {
+      "id": "fitout",
+      "icon": "Hammer",
+      "title": "Fit out and renovation",
+      "hint": "Premises improvements"
+    },
+    {
+      "id": "marketing",
+      "icon": "Megaphone",
+      "title": "Marketing",
+      "hint": "Campaigns and launches"
+    },
+    {
+      "id": "atodebt",
+      "icon": "Landmark",
+      "title": "ATO debt",
+      "hint": "Pay off overdue tax"
+    },
+    {
+      "id": "refinance",
+      "icon": "RefreshCw",
+      "title": "Refinance business debt",
+      "hint": "Combine existing business loans"
+    },
+    {
+      "id": "other",
+      "icon": "Lightbulb",
+      "title": "Other",
+      "hint": "Any other business purpose"
+    }
+  ],
+  "equipmentClasses": [
+    {
+      "id": "primary",
+      "title": "Primary",
+      "desc": "Strong resale value: trucks, trailers, earthmoving equipment, tractors, forklifts"
+    },
+    {
+      "id": "secondary",
+      "title": "Secondary",
+      "desc": "Specialised but can be resold: medical, manufacturing, printing, catering"
+    },
+    {
+      "id": "tertiary",
+      "title": "Tertiary",
+      "desc": "Low resale value: IT, software, fit outs, signage, solar"
+    }
+  ]
+}

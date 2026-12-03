@@ -1,0 +1,20 @@
+.bal-empty { margin: 0 0 var(--sp4); font-size: var(--fs-13); line-height: 1.5; color: var(--text2); }
+.bal-list { display: flex; flex-direction: column; gap: var(--sp12); }
+.bal-item { padding: var(--sp14); border: 1px solid var(--border); border-radius: var(--r16); background: var(--surface-inner); }
+.bal-grid { display: grid; gap: 0 var(--sp12); align-items: end; }
+.bal-grid-a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr) auto; }
+.bal-grid-l { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+.bal-grid .fld { margin-bottom: 0; }
+.bal-del { align-self: end; margin-bottom: 1px; }
+.bal-refi { display: inline-flex; align-items: center; gap: var(--sp10); min-height: var(--tap-min); margin-top: var(--sp10); font-size: var(--fs-13); color: var(--text1); cursor: pointer; }
+.bal-add { margin-top: var(--sp14); }
+.bal-tiles { margin-top: 0; margin-bottom: var(--sp18); }
+@media (max-width: 900px) {
+  .bal-grid-a, .bal-grid-l { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp12); }
+  .bal-type { grid-column: 1 / -1; }
+  .bal-del { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 480px) {
+  .bal-grid-a, .bal-grid-l { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) { .bal-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

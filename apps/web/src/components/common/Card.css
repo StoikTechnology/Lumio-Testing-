@@ -1,0 +1,51 @@
+.card {
+  background: var(--surface-card);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r22);
+  padding: 24px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-shadow: var(--card-shadow);
+}
+.card:last-child { margin-bottom: 0; }
+.card:hover {
+  border-color: var(--border2);
+  box-shadow: var(--card-shadow-hover);
+}
+.card.accent-card {
+  background: var(--surface-accent);
+  border-color: var(--border2);
+}
+.card.green-card {
+  background: var(--greenbg);
+  border-color: var(--greenborder);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-16);
+  font-weight: 700;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0;
+  word-spacing: .03em;
+  color: var(--text0);
+}
+
+/* Icon visuals are centralized in IconBadge */
+
+@media (max-width: 520px) {
+  .card {
+    padding: var(--sp16);
+    border-radius: var(--r16);
+  }
+
+  .card-title {
+    align-items: flex-start;
+    margin-bottom: var(--sp16);
+  }
+}

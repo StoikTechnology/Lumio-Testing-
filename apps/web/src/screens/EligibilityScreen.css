@@ -1,0 +1,222 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ELIGIBILITY SCREEN
+   Full-width vertical flow: Anika AI → Checklist → CTA
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── CHECKLIST CONTAINER ────────────────────────────────────────── */
+.elig-checklist-wrap {
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r16);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+/* Header row: title left, count + progress right */
+.elig-checklist-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.elig-checklist-title {
+  font-size: var(--fs-14);
+  font-weight: 700;
+  color: var(--text0);
+  letter-spacing: -0.2px;
+}
+
+.elig-checklist-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.elig-count {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--text2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.elig-count.done {
+  color: var(--hover);
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(168,85,247, 0.28);
+}
+
+.elig-prog-bar {
+  width: 100px;
+  height: 4px;
+  background: var(--surface-inner);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.elig-prog-fill {
+  height: 100%;
+  background: var(--accentg);
+  border-radius: 4px;
+  transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.elig-prog-pct {
+  font-size: var(--fs-11);
+  font-weight: 700;
+  color: var(--hover);
+  min-width: 30px;
+}
+
+/* ─── CHECKLIST ITEMS ────────────────────────────────────────────── */
+.elig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.elig-card {
+  border-radius: var(--r12);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-inner);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.elig-card:not(.on):hover {
+  border-color: var(--border2);
+  background: var(--surface-hover);
+}
+
+.elig-card.on {
+  border-color: var(--border2);
+  background: var(--surface-active);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* The tap target: a label around the checkbox */
+.elig-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp14);
+  padding: var(--sp14) var(--sp16) var(--sp4);
+  cursor: pointer;
+  border-radius: var(--r12);
+}
+
+.elig-card-main:has(.sr-only:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* "Why we ask this" lines up under the text, outside the label */
+.elig-card-why { padding: 0 var(--sp16) var(--sp8) calc(var(--sp16) + 30px + var(--sp14)); }
+
+/* Left icon circle */
+.elig-card-icon { /* legacy wrapper removed — IconBadge controls visuals */ }
+
+/* Card text */
+.elig-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.elig-card-title {
+  display: block;
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text0);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+
+.elig-card-helper {
+  display: block;
+  font-size: var(--fs-12);
+  color: var(--text1);
+  line-height: 1.55;
+}
+
+/* Why button */
+.elig-why-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  min-height: var(--tap-min);
+  padding: 0;
+  font-size: var(--fs-12);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.elig-why-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.elig-why-body {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: var(--r8);
+  background: rgba(124, 58, 237, 0.07);
+  border: 1px solid rgba(168,85,247, 0.14);
+  font-size: var(--fs-12);
+  color: var(--text1);
+  line-height: 1.58;
+  margin-bottom: var(--sp8);
+  animation: elig-why-in 0.15s ease;
+}
+
+@keyframes elig-why-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Checkbox */
+.elig-check {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: var(--r6);
+  border: 1.5px solid var(--border2);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.elig-check svg {
+  opacity: 0;
+  transform: scale(0.3);
+  color: var(--on-accent);
+  transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.elig-card.on .elig-check {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.elig-card.on .elig-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .elig-prog-bar       { display: none; }
+  .elig-checklist-wrap { padding: 16px; }
+  .elig-card-main      { padding: var(--sp12) var(--sp14) var(--sp4); gap: var(--sp12); }
+  .elig-card-why       { padding-left: calc(var(--sp14) + 30px + var(--sp12)); }
+  .elig-card-icon      { width: 28px; height: 28px; min-width: 28px; }
+  .elig-card-title     { font-size: var(--fs-13); }
+}

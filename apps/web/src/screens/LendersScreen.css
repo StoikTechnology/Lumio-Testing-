@@ -1,0 +1,124 @@
+/* ─── Frequency tab bar ─────────────────────────────────────────── */
+.freq-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.freq-bar-label {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.freq-tabs {
+  display: flex;
+  background: var(--surface-inner);
+  border: 1px solid var(--border);
+  border-radius: var(--r12);
+  padding: 3px;
+  gap: 2px;
+}
+
+.freq-tab {
+  padding: 7px 16px;
+  border-radius: var(--r8);
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background .2s ease, color .2s ease;
+  white-space: nowrap;
+}
+
+.freq-tab:hover {
+  color: var(--text1);
+  background: var(--surface-hover);
+}
+
+.freq-tab.active {
+  background: var(--accentg);
+  color: var(--on-accent);
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .freq-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .freq-tabs {
+    width: 100%;
+  }
+
+  .freq-tab {
+    flex: 1;
+    padding: 7px 10px;
+    text-align: center;
+    font-size: var(--fs-12);
+  }
+}
+
+/* ─── Engine-driven additions ───────────────────────────────────── */
+.lender-slot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lender-refer-tag {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font-size: var(--fs-11); font-weight: 600; color: var(--yellow-text);
+  background: var(--yellowbg); border: 1px solid var(--yellowborder);
+  border-radius: var(--r8); padding: 4px 9px;
+}
+.declined-panel {
+  margin-top: 18px; border: 1px solid var(--border); border-radius: var(--r16);
+  background: var(--surface-card); overflow: hidden;
+}
+.declined-head {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 13px 16px;
+  background: transparent; border: 0; cursor: pointer; font-family: var(--font-body);
+  font-size: var(--fs-13); font-weight: 600; color: var(--text1); text-align: left;
+}
+.declined-head svg:first-child { color: var(--red-text); }
+.declined-chev { margin-left: auto; transition: transform .2s ease; }
+.declined-chev.open { transform: rotate(180deg); }
+.declined-list { border-top: 1px solid var(--border); padding: 6px 16px 12px; }
+.declined-row { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+.declined-row:last-child { border-bottom: 0; }
+.declined-name { font-size: var(--fs-13); font-weight: 700; color: var(--text0); margin-bottom: 4px; }
+.declined-row ul { margin: 0; padding-left: 18px; }
+.declined-row li { font-size: var(--fs-12); color: var(--text1); line-height: 1.55; }
+
+.sample-policy-note { margin: 14px 0 0; font-size: var(--fs-12); color: var(--text2); text-align: center; }
+.quote-panel .declined-head svg:first-child { color: var(--yellow-text); }
+.declined-name small { font-weight: 500; color: var(--text2); }
+
+/* Matches load from the Lumio API */
+.lenders-loading { display: flex; align-items: center; gap: 8px; padding: 16px 18px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--r12); color: var(--text1); font-size: var(--fs-14); }
+.lenders-spin { animation: lenders-spin 1s linear infinite; }
+@keyframes lenders-spin { to { transform: rotate(360deg); } }
+
+/* Why the top pick isn't the cheapest (PF-2) */
+.lo-why-first { display: flex; gap: var(--sp8); align-items: flex-start; margin: 0 0 var(--sp16); padding: var(--sp12) var(--sp14); border: 1px solid var(--border); border-radius: var(--r12); background: var(--surface-inner); font-size: var(--fs-13); line-height: 1.55; color: var(--text1); }
+.lo-why-first svg { flex: none; margin-top: 2px; color: var(--accent); }
+.lo-why-first strong { color: var(--text0); }
+
+/* No match (PF-3) */
+.lo-empty { margin: var(--sp16) 0; padding: var(--sp24); border: 1px solid var(--border2); border-radius: var(--r22); background: var(--surface-card); box-shadow: var(--card-shadow); }
+.lo-empty > svg { color: var(--accent); }
+.lo-empty h2 { margin: var(--sp8) 0 var(--sp6); font-family: var(--font-display); font-size: var(--fs-18); color: var(--text0); }
+.lo-empty p { margin: 0 0 var(--sp10); font-size: var(--fs-14); line-height: 1.6; color: var(--text1); }
+.lo-empty .lo-empty-lead { color: var(--text0); font-weight: 600; }
+.lo-empty ul { margin: 0 0 var(--sp12); padding-left: var(--sp18); font-size: var(--fs-14); line-height: 1.6; color: var(--text1); }
+.lo-empty-actions { display: flex; flex-wrap: wrap; gap: var(--sp8); }
+@media (max-width: 520px) { .lo-empty { padding: var(--sp16); } .lo-empty-actions .btn { flex: 1 1 100%; } }
+.lo-guide { margin: calc(var(--sp8) * -1) 0 var(--sp8); }
+.lo-mlow { margin: 0 0 var(--sp16); }
+.lo-empty + .anm { margin-top: 0; }

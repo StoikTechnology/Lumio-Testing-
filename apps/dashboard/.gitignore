@@ -1,0 +1,9 @@
+node_modules
+/.idea
+/dist
+/.next
+/out
+
+/dist/
+/.next
+/out

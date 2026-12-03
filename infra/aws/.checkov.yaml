@@ -1,0 +1,34 @@
+# Checkov (CI: .github/workflows/ci.yml). Each skipped check is a decision, with the reason.
+framework: [terraform]
+compact: true
+quiet: true
+skip-check:
+  - CKV_AWS_272   # Lambda code signing: not available for container images; images are immutable, scanned and deployed by digest
+  - CKV_AWS_116   # Lambda DLQ: the API is synchronous; the worker's queue has its own DLQ and job rows carry retries
+  - CKV_AWS_309   # API Gateway route authorisation: every route authenticates in the API (resume tokens, member sessions, Cognito ID tokens)
+  - CKV_AWS_174   # TLS 1.2 minimum: enforced with a custom domain; CloudFront's default certificate (no domain, staging only) can't set it
+  - CKV_AWS_305   # default root object on the API distribution: it serves an API, not files
+  - CKV_AWS_310   # CloudFront origin failover: single region by design (data stays in Australia)
+  - CKV_AWS_144   # S3 cross-region replication: data stays in ap-southeast-2; versioning and backups cover recovery
+  - CKV_AWS_374   # geo restriction: customers and staff may apply or work from overseas; the WAF handles abuse
+  - CKV2_AWS_34   # SSM parameters: deploy settings are names and URLs, never secrets (those are in Secrets Manager)
+  - CKV2_AWS_57   # secret rotation: generated values rotate on terraform apply with -replace; operator keys rotate by runbook (docs/DEPLOY_AWS.md)
+  - CKV2_AWS_62   # S3 event notifications: not used
+  - CKV2_AWS_8    # AWS Backup for Aurora: automated backups with point in time recovery (35 days in production)
+  - CKV_AWS_118   # RDS enhanced monitoring: Performance Insights is on
+  - CKV2_AWS_27   # Postgres query logging: slow statements (> 1 s) are logged; full query logs would record personal data
+  - CKV2_AWS_10   # CloudTrail to CloudWatch Logs: the trail is in S3 with log file validation; GuardDuty and Security Hub analyse it
+  - CKV_AWS_252   # CloudTrail SNS topic: not used
+  - CKV2_AWS_3    # GuardDuty for an organisation: single account
+  - CKV2_AWS_65   # access logs bucket ACLs: CloudFront standard logging needs them; the bucket is private
+  - CKV_AWS_18    # access logging on the log buckets themselves
+  - CKV_AWS_21    # versioning on the access log bucket
+  - CKV_AWS_145   # KMS on log and site buckets: SSE-S3 (CloudFront and S3 log delivery don't support KMS; site files are public)
+  - CKV2_AWS_61   # lifecycle on the state bucket: Terraform state history is kept
+  - CKV2_AWS_64   # explicit key policy on keys that use the account default (IAM decides; no cross-account use)
+  - CKV_AWS_111   # sns:Publish to phone numbers has no resource ARN; publishing to topics is denied in the same policy
+  - CKV2_AWS_46   # false positive: the API distribution has no S3 origin
+  - CKV_AWS_394   # availability zone names are sliced to a fixed count
+  - CKV2_AWS_31   # false positive: every web ACL is logged (aws_wafv2_web_acl_logging_configuration.edge, for_each over all three)
+  - CKV2_AWS_6    # false positive: every site bucket has a public access block (for_each)
+  - CKV2_AWS_47   # false positive: the staff ACL includes AWSManagedRulesKnownBadInputsRuleSet (dynamic rule)

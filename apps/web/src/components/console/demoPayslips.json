@@ -1,0 +1,82 @@
+[
+  {
+    "fileName": "payslip-sample-1.pdf",
+    "status": "extracted",
+    "fields": {
+      "employer": "ACME Logistics Pty Ltd PAYSLIP",
+      "abn": "12345678901",
+      "employeeName": "Jane Smith",
+      "frequency": "fortnightly",
+      "periodStart": "2026-08-31",
+      "periodEnd": "2026-09-13",
+      "payDate": "2026-09-17",
+      "grossThisPeriod": 4510,
+      "ytdGross": 24180,
+      "netThisPeriod": 3431,
+      "taxThisPeriod": 1079,
+      "superThisPeriod": 501.6,
+      "baseThisPeriod": 4180,
+      "variableThisPeriod": 330,
+      "employmentBasis": "full-time"
+    },
+    "fieldConfidence": {
+      "employer": 0.85,
+      "abn": 0.95,
+      "employeeName": 0.9,
+      "period": 0.9,
+      "payDate": 0.9,
+      "frequency": 0.95,
+      "grossThisPeriod": 0.93,
+      "ytdGross": 0.88,
+      "netThisPeriod": 0.9,
+      "taxThisPeriod": 0.85,
+      "superThisPeriod": 0.75,
+      "split": 0.8
+    },
+    "confidence": 88,
+    "missing": [],
+    "warnings": [],
+    "method": "text-parser",
+    "id": "demo-slip-1"
+  },
+  {
+    "fileName": "payslip-sample-2.pdf",
+    "status": "extracted",
+    "fields": {
+      "employer": "ACME Logistics Pty Ltd PAYSLIP",
+      "abn": "12345678901",
+      "employeeName": "Jane Smith",
+      "frequency": "fortnightly",
+      "periodStart": "2026-08-17",
+      "periodEnd": "2026-08-30",
+      "payDate": "2026-09-03",
+      "grossThisPeriod": 4510,
+      "ytdGross": 19660,
+      "netThisPeriod": 3431,
+      "taxThisPeriod": 1079,
+      "superThisPeriod": 501.6,
+      "baseThisPeriod": 4180,
+      "variableThisPeriod": 330,
+      "employmentBasis": "full-time"
+    },
+    "fieldConfidence": {
+      "employer": 0.85,
+      "abn": 0.95,
+      "employeeName": 0.9,
+      "period": 0.9,
+      "payDate": 0.9,
+      "frequency": 0.95,
+      "grossThisPeriod": 0.93,
+      "ytdGross": 0.88,
+      "netThisPeriod": 0.9,
+      "taxThisPeriod": 0.85,
+      "superThisPeriod": 0.75,
+      "split": 0.8
+    },
+    "confidence": 88,
+    "missing": [],
+    "warnings": [],
+    "method": "text-parser",
+    "id": "demo-slip-2"
+  }
+]

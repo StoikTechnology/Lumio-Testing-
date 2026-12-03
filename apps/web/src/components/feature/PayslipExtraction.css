@@ -1,0 +1,99 @@
+/* Payslip results: below the document list, one column of label and value rows (AM-5). */
+.pe-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp12);
+  margin-top: var(--sp20);
+  padding: var(--sp20);
+  background: var(--surface-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r22);
+  box-shadow: var(--card-shadow);
+}
+.pe-results-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp8);
+  margin: 0;
+  font-size: var(--fs-16);
+  font-weight: 700;
+  color: var(--text0);
+}
+.pe-results-title svg { color: var(--accent); }
+
+.pe-slip {
+  border: 1px solid var(--border);
+  border-radius: var(--r12);
+  background: var(--surface-inner);
+  padding: var(--sp12) var(--sp14);
+}
+.pe-slip-head { display: flex; align-items: center; gap: var(--sp8); font-size: var(--fs-13); color: var(--text1); flex-wrap: wrap; }
+.pe-slip-name { font-weight: 600; color: var(--text0); overflow-wrap: anywhere; min-width: 0; flex: 1; }
+
+/* Plain status text, not a pill (AM-6) */
+.pe-badge { font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
+.pe-badge-extracted { color: var(--green-text); }
+.pe-badge-needs_review { color: var(--yellow-text); }
+.pe-badge-pending { color: var(--text1); }
+.pe-badge-error { color: var(--red-text); }
+
+.pe-remove {
+  border: 0;
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  margin: calc(var(--sp12) * -1) calc(var(--sp12) * -1) calc(var(--sp12) * -1) 0;
+  border-radius: var(--r8);
+}
+.pe-remove:hover { color: var(--red-text); }
+
+.pe-fields { display: flex; flex-direction: column; margin: var(--sp10) 0 0; }
+.pe-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp12);
+  padding: var(--sp8) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-13);
+}
+.pe-field:last-child { border-bottom: 0; }
+.pe-field dt { color: var(--text1); min-width: 0; }
+.pe-field dd { margin: 0; color: var(--text0); font-weight: 600; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.pe-warnings { margin-top: var(--sp8); font-size: var(--fs-12); color: var(--yellow-text); }
+.pe-warnings-error { color: var(--red-text); }
+
+.pe-note { margin-top: var(--sp8); font-size: var(--fs-12); color: var(--text1); display: flex; gap: var(--sp6); align-items: flex-start; line-height: 1.45; }
+.pe-note svg { flex-shrink: 0; margin-top: 2px; }
+
+.pe-verify { border-radius: var(--r12); padding: var(--sp12) var(--sp14); border: 1px solid var(--border); background: var(--surface-card); }
+.pe-verify-verified { border-color: var(--greenborder); background: var(--greenbg); }
+.pe-verify-variance { border-color: var(--yellowborder); background: var(--yellowbg); }
+.pe-verify-mismatch { border-color: var(--redborder); background: var(--redbg); }
+.pe-verify-head { display: flex; align-items: center; gap: var(--sp8); font-size: var(--fs-13); font-weight: 700; color: var(--text0); }
+.pe-verify-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp8); margin: var(--sp10) 0; }
+.pe-verify-nums div { display: flex; flex-direction: column; gap: 2px; }
+.pe-verify-nums dt { font-size: var(--fs-11); color: var(--text-small); text-transform: uppercase; letter-spacing: .4px; font-weight: 600; }
+.pe-verify-nums dd { margin: 0; font-size: var(--fs-14); font-weight: 700; color: var(--text0); font-variant-numeric: tabular-nums; }
+.pe-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp6); }
+.pe-checks li { display: grid; grid-template-columns: 16px minmax(110px, 170px) 1fr; gap: var(--sp6); align-items: start; font-size: var(--fs-12); }
+.pe-check-lbl { font-weight: 600; color: var(--text0); }
+.pe-check-det { color: var(--text1); }
+.pe-ok { color: var(--green-text); }
+.pe-warn { color: var(--yellow-text); }
+.pe-fail { color: var(--red-text); }
+.pe-pend { color: var(--text2); }
+.pe-info { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .pe-results { padding: var(--sp16); }
+  .pe-verify-nums { grid-template-columns: 1fr; }
+  .pe-checks li { grid-template-columns: 16px 1fr; }
+  .pe-check-det { grid-column: 2; }
+}
