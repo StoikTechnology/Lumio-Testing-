@@ -580,6 +580,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/lookup/address": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Suggest Address
+         * @description Up to 6 Australian address suggestions. Fewer than 3 characters answers no suggestions.
+         */
+        get: operations["suggest_address"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/lookup/address/{place_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Address
+         * @description The chosen suggestion as address parts (unit, street, suburb, state, postcode, coordinates).
+         */
+        get: operations["get_address"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/members/applications/{app_id}/sign-up": {
         parameters: {
             query?: never;
@@ -1285,6 +1325,65 @@ export interface components {
             verified: boolean;
             /** Verifiedat */
             verifiedAt: string | null;
+        };
+        /** Address */
+        Address: {
+            /** Country */
+            country: string;
+            /** Formatted */
+            formatted: string;
+            /** Lat */
+            lat: number | null;
+            /** Lng */
+            lng: number | null;
+            /** Placeid */
+            placeId: string;
+            /** Postcode */
+            postcode: string;
+            /** Route */
+            route: string;
+            /** State */
+            state: string;
+            /** Street */
+            street: string;
+            /** Streetnumber */
+            streetNumber: string;
+            /** Suburb */
+            suburb: string;
+            /** Unit */
+            unit: string;
+        };
+        /** AddressDetails */
+        AddressDetails: {
+            address: components["schemas"]["Address"];
+            /**
+             * Provider
+             * @default google
+             * @constant
+             */
+            provider: "google";
+        };
+        /** AddressSuggestion */
+        AddressSuggestion: {
+            /** Full */
+            full: string;
+            /** Id */
+            id: string;
+            /** Secondary */
+            secondary: string;
+            /** Text */
+            text: string;
+        };
+        /** AddressSuggestions */
+        AddressSuggestions: {
+            /**
+             * Provider
+             * @default google
+             * @constant
+             */
+            provider: "google";
+            /** Suggestions */
+            suggestions: components["schemas"]["AddressSuggestion"][];
         };
         /** AionSections */
         AionSections: {
@@ -4813,6 +4912,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerAssessment"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggest_address: {
+        parameters: {
+            query: {
+                q: string;
+                /** @description Places session token (one per address search) */
+                session?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddressSuggestions"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_address: {
+        parameters: {
+            query?: {
+                /** @description Places session token (one per address search) */
+                session?: string | null;
+            };
+            header?: never;
+            path: {
+                place_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddressDetails"];
                 };
             };
             /** @description Validation Error */

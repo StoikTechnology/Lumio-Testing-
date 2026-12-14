@@ -26,3 +26,5 @@ def setup_logging(level: str = "INFO") -> None:
     root.handlers[:] = [handler]
     root.setLevel(level)
     logging.getLogger("uvicorn.access").disabled = True
+    for name in ("httpx", "httpcore", "hpack"):  # upstream URLs and API key headers
+        logging.getLogger(name).setLevel(logging.WARNING)

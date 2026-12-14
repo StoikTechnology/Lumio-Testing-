@@ -14,20 +14,25 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api import health
-from app.api.v1 import account, applications, bank, collateral, documents, estimate, identity, members, parties, reference, staff
+from app.api.v1 import account, applications, bank, collateral, documents, estimate, identity, lookup, members, parties, reference, staff
 from app.core import cache, errors
 from app.core.config import get_settings
 from app.core.logging import setup_logging
 from app.db.session import dispose
+from app.services import address_lookup
 
 log = logging.getLogger("lumio.api")
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    yield
-    await cache.close()
-    await dispose()
+    await address_lookup.start()
+    try:
+        yield
+    finally:
+        await address_lookup.stop()
+        await cache.close()
+        await dispose()
 
 
 class OriginVerify:
@@ -67,10 +72,13 @@ class RequestContext(BaseHTTPMiddleware):
         response.headers["Cross-Origin-Resource-Policy"] = "same-site"
         if get_settings().is_deployed:
             response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains; preload"
-        # Never log query strings or bodies (tokens, personal data).
+        # Never log query strings or bodies (tokens, personal data). Lookup paths hold a place id: log the template.
+        path = request.url.path
+        if path.startswith("/v1/lookup/"):
+            path = getattr(request.scope.get("route"), "path", "/v1/lookup")
         log.info(
             "request",
-            extra={"rid": rid, "method": request.method, "path": request.url.path, "status": response.status_code, "ms": round(ms, 1)},
+            extra={"rid": rid, "method": request.method, "path": path, "status": response.status_code, "ms": round(ms, 1)},
         )
         return response
 
@@ -106,7 +114,7 @@ def create_app() -> FastAPI:
     if secrets:
         app.add_middleware(OriginVerify, secrets=secrets)
     for r in (health.router, applications.router, account.router, bank.router, collateral.router, identity.router, members.router, parties.router, documents.router,
-              estimate.router, reference.router, staff.router):
+              estimate.router, lookup.router, reference.router, staff.router):
         app.include_router(r)
     return app
 
