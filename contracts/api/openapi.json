@@ -85,6 +85,156 @@
         "title": "AccountStatus",
         "type": "object"
       },
+      "Address": {
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "formatted": {
+            "title": "Formatted",
+            "type": "string"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "placeId": {
+            "title": "Placeid",
+            "type": "string"
+          },
+          "postcode": {
+            "title": "Postcode",
+            "type": "string"
+          },
+          "route": {
+            "title": "Route",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "street": {
+            "title": "Street",
+            "type": "string"
+          },
+          "streetNumber": {
+            "title": "Streetnumber",
+            "type": "string"
+          },
+          "suburb": {
+            "title": "Suburb",
+            "type": "string"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "placeId",
+          "unit",
+          "streetNumber",
+          "route",
+          "street",
+          "suburb",
+          "state",
+          "postcode",
+          "country",
+          "lat",
+          "lng",
+          "formatted"
+        ],
+        "title": "Address",
+        "type": "object"
+      },
+      "AddressDetails": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "provider": {
+            "const": "google",
+            "default": "google",
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "title": "AddressDetails",
+        "type": "object"
+      },
+      "AddressSuggestion": {
+        "properties": {
+          "full": {
+            "title": "Full",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "secondary": {
+            "title": "Secondary",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "secondary",
+          "full"
+        ],
+        "title": "AddressSuggestion",
+        "type": "object"
+      },
+      "AddressSuggestions": {
+        "properties": {
+          "provider": {
+            "const": "google",
+            "default": "google",
+            "title": "Provider",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/AddressSuggestion"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "suggestions"
+        ],
+        "title": "AddressSuggestions",
+        "type": "object"
+      },
       "AionSections": {
         "properties": {
           "byScreen": {
@@ -10093,6 +10243,131 @@
         "summary": "Estimate",
         "tags": [
           "estimate"
+        ]
+      }
+    },
+    "/v1/lookup/address": {
+      "get": {
+        "description": "Up to 6 Australian address suggestions. Fewer than 3 characters answers no suggestions.",
+        "operationId": "suggest_address",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Places session token (one per address search)",
+            "in": "query",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9_-]{8,64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Places session token (one per address search)",
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressSuggestions"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Suggest Address",
+        "tags": [
+          "lookup"
+        ]
+      }
+    },
+    "/v1/lookup/address/{place_id}": {
+      "get": {
+        "description": "The chosen suggestion as address parts (unit, street, suburb, state, postcode, coordinates).",
+        "operationId": "get_address",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "place_id",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{10,300}$",
+              "title": "Place Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Places session token (one per address search)",
+            "in": "query",
+            "name": "session",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9_-]{8,64}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Places session token (one per address search)",
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddressDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Address",
+        "tags": [
+          "lookup"
         ]
       }
     },

@@ -151,6 +151,17 @@ class Settings(BaseSettings):
     rate_limit_estimate: int = 300  # live estimates while typing (debounced, cached)
     rate_limit_journey: int = 240
     rate_limit_account_code: int = 10  # verification code sends and checks (also limited per application)
+    rate_limit_address_suggest: int = 30
+    rate_limit_address_details: int = 15
+    rate_limit_address_suggest_global: int = 200
+    rate_limit_address_details_global: int = 100
+
+    # Address lookup (Google Places API New). No key: lookups answer 503 and the customer types the address.
+    google_maps_api_key: str = ""
+    address_max_concurrency: int = 30
+    address_circuit_failures: int = 5
+    address_circuit_window_s: int = 30
+    address_circuit_open_s: int = 30
 
     # Engine result cache (Redis, keyed by a hash of the hardened state + engine/policy versions;
     # the hardened state includes the server pricing controls and quote log)
